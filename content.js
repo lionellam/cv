@@ -1,5 +1,5 @@
 const RESUME_DATA = {
-  lastUpdated: "29 November 2026",
+  lastUpdated: "30 November 2026",
   profile: {
     name: "Lionel Lam Song Poh",
     jobTitle: "Independent Scholar",
@@ -194,6 +194,7 @@ const RESUME_DATA = {
     { title: "From Foresight to Action: Your Strategic Decision-Making Playbook", author: "Joana Lenkova", type: "Book", status: "reading", cover: "img/reading/from-foresight-to-action.jpg" },
     { title: "An Everyone Culture: Becoming a Deliberately Developmental Organization", author: "Robert Kegan & Lisa Laskow Lahey", type: "Book", status: "reading", cover: "img/reading/an-everyone-culture.jpg" },
     { title: "The Futures Triangle: Origins and Iterations", author: "Sohail Inayatullah · World Futures Review, 2023", type: "Journal", status: "reading", link: "https://doi.org/10.1177/19467567231203162" },
+    { title: "Trustworthy AI Framework: PMI-CPMAI Training & Certification", author: "Project Management Institute", type: "Book", status: "reading", cover: "img/reading/pmi-trustworthy-ai-framework.jpg" },
     { title: "Fostering Post-Conventional Consciousness in Leaders: Why and How?", author: "Charles Baron & Mario Cayer · Journal of Management Development, 2011", type: "Journal", status: "read", finished: "2026-11", link: "https://doi.org/10.1108/02621711111126828" },
     { title: "Man's Search for Meaning", author: "Viktor E. Frankl", type: "Book", status: "read", finished: "2026-10", cover: "img/reading/mans-search-for-meaning.jpg" },
     { title: "Everyday Habits for Transforming Systems: The Catalytic Power of Radical Engagement", author: "Adam Kahane", type: "Book", status: "read", finished: "2026-10", cover: "img/reading/everyday-habits-for-transforming-systems.jpg" },
