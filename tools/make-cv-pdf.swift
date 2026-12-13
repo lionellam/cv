@@ -4,6 +4,7 @@
 // The design files are not changed; two print fixes are added while rendering:
 //  - joined letters (ligatures) off, so "Office" doesn't read back as "O!ce" in job application systems
 //  - bullets drawn with CSS, because WebKit places list markers further left than the design shows
+//    (positioned in px for the 16px and 15px line heights the design uses; "lh" units proved unreliable)
 import WebKit
 import PDFKit
 
@@ -18,8 +19,9 @@ while fm.fileExists(atPath: dir.appendingPathComponent("Page-\(n).dc.html").path
 let css = """
 *{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"clig" 0!important}
 ul{list-style:none!important}li{position:relative}
-li::before{content:"";position:absolute;left:-9.5px;top:calc(0.5lh - 2px);width:4px;height:4px;border-radius:50%;background:currentColor}
-ul ul li::before{background:none;box-sizing:border-box;border:0.9px solid currentColor;width:5px;height:5px;left:-10px;top:calc(0.5lh - 2.5px)}
+li::before{content:"";position:absolute;left:-9.5px;top:6px;width:4px;height:4px;border-radius:50%;background:currentColor}
+ul[style*="line-height: 15px"] li::before{top:5.5px}
+ul ul li::before{background:none;box-sizing:border-box;border:0.9px solid currentColor;width:5px;height:5px;left:-10px;top:5px}
 """
 let js = "const s=document.createElement('style');s.textContent=\(String(reflecting: css));document.head.appendChild(s);"
 
