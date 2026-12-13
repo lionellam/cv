@@ -1,5 +1,5 @@
 const RESUME_DATA = {
-  lastUpdated: "11 December 2026",
+  lastUpdated: "13 December 2026",
   profile: {
     name: "Lionel Lam Song Poh",
     jobTitle: "Independent Scholar",
@@ -10,18 +10,18 @@ const RESUME_DATA = {
     ]
   },
   summary: [
-    "Lionel Lam is a senior technology professional with over a decade of experience in the information technology sector, spanning roles and delivering solutions across both the public and private sectors — including Government Technology Agency, National Environment Agency, Intellectual Property Office of Singapore, and Singapore State Courts. He currently serves as Assistant Director, Digital Services at Meteorological Service Singapore, National Environment Agency.",
+    "Lionel Lam is a senior technology professional with over a decade of experience in the information technology sector, spanning roles and delivering solutions across both the public and private sectors — including Government Technology Agency, National Environment Agency, Intellectual Property Office of Singapore, and Singapore State Courts. He currently serves as Assistant Director, Meteorological Observations and Systems Division at Meteorological Service Singapore, National Environment Agency.",
     "His work currently centres on organisational transformation, approached through an interdisciplinary lens — drawing on project management, business analysis, and systems thinking to design the frameworks, operating models, and capability systems that enable teams and institutions to execute with clarity, adapt to complexity, and sustain meaningful outcomes over time.",
     "Underpinning this is a lifelong orientation toward learning — not as a credential exercise, but as a practical discipline. Lionel is currently pursuing an MSc in Project Management at Nanyang Technological University (NTU), Singapore, bringing the same rigour he applies in practice to questions of how organisations learn, govern, and deliver at scale. He holds professional certifications including PMP, PMI-ACP, IIBA-AAC, and PSM, and integrates Agile and hybrid methodologies with a focus on systemic resilience and long-term value."
   ],
   experience: [
     {
       employer: "Meteorological Service Singapore, National Environment Agency",
-      role: "Assistant Director, Digital Services",
+      role: "Assistant Director, Meteorological Observations and Systems Division",
       projects: [
         {
           title: "weather.gov.sg & myEnv",
-          period: "Jul 2026 – Present<br>Meteorological Observations & Systems Division, National Environment Agency",
+          period: "Jul 2026 – Present<br>Meteorological Observations and Systems Division, National Environment Agency",
           bullets: [
             "Steward the product roadmap for NEA/MSS public-facing digital platforms — including weather.gov.sg, myEnv, and supporting data platforms — transforming complex meteorological data into accessible digital services.",
             "Define product requirements and foster close collaboration with engineering, design, research, and operations teams to drive continuous enhancement of mission-critical weather applications and user experience.",
