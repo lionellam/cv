@@ -55,8 +55,8 @@ const RESUME_DATA = {
           title: "SkillsFuture Training Allowance Scheme",
           period: "Oct 2025<br>SkillsFuture Singapore",
           bullets: [
-            "Facilitated a project turnaround ahead of UAT by restoring testing visibility and standardising unclear test steps with AI assistance.",
-            "Recovered the project within three weeks — from two weeks before UAT through the first week of UAT."
+            "Facilitated a high-risk project turnaround ahead of UAT by restoring testing visibility, standardising unclear test steps with AI assistance, and rebuilding feedback loops to stabilise execution.",
+            "Recovered delivery within three weeks—from two weeks before UAT through the first week of UAT."
           ]
         },
         {
