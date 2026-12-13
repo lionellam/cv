@@ -38,11 +38,11 @@ const RESUME_DATA = {
           title: "Strategic Advisory & Systems Stewardship",
           period: "Jan 2026 – Jun 2026<br>GoAcara",
           bullets: [
-            "Partner with senior stakeholders to enable cultural shifts toward Agile and adaptive ways of working through stewardship, stakeholder engagement, and sustainable team practices.",
-            "Design and implement sustainable systems, operating frameworks, and methodologies that are tailored to organizational strategy, maturity, and context.",
-            "Diagnose systemic delivery constraints and introduce targeted interventions that improve flow and cross-functional alignment.",
-            "Strengthen organizational line-of-sight between strategy, capability development and outcomes.",
-            "Provide senior advisory support to establish scalable, sustainable and repeatable delivery practices."
+            "Partnered with senior stakeholders to enable cultural shifts toward Agile and adaptive ways of working through stewardship, stakeholder engagement, and sustainable team practices.",
+            "Designed and implemented sustainable systems, operating frameworks, and methodologies that were tailored to organizational strategy, maturity, and context.",
+            "Diagnosed systemic delivery constraints and introduced targeted interventions that improved flow and cross-functional alignment.",
+            "Strengthened organizational line-of-sight between strategy, capability development and outcomes.",
+            "Provided senior advisory support to establish scalable, sustainable and repeatable delivery practices."
           ]
         }
       ]
