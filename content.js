@@ -160,6 +160,7 @@ const RESUME_DATA = {
   ],
   skills: [
     { category: "Project Management", tags: ["Planning & Scheduling", "Critical Chain Project Management", "Agile and Hybrid Methodologies", "Stakeholder Management", "Meetings Management and Facilitation", "Contract & Vendor Management", "Negotiation", "Mentoring and Coaching", "Earned Value Management"] },
+    { category: "Product Management", tags: ["Product Roadmapping", "Backlog Management"] },
     { category: "Business Analysis", tags: ["Requirements Management and Elicitation", "Story Mapping", "Iteration and Release Planning", "Data Analysis", "Business Process Modelling", "Service Design"] },
     { category: "Productivity Tools", tags: ["Microsoft Project", "Microsoft Office", "Atlassian Jira & Confluence", "Miro"] },
     { category: "Programming & Scripting Languages", tags: ["Python", "SQL"] },
@@ -174,7 +175,7 @@ const RESUME_DATA = {
     { name: "Professional Scrum Product Owner I", issuer: "Scrum.org", id: "603850", badge: "img/badge-pspo.png" },
     { name: "CC — Certified in Cybersecurity", issuer: "ISC2", id: "1881254", badge: "img/badge-cc.png" },
     { name: "Security+", issuer: "CompTIA", id: "RZFCVTBRP24QQL98", badge: "img/badge-security-plus.png" },
-    { name: "Google Cybersecurity Certificate", issuer: "Google", id: "RPOCHLB61H9J", badge: "img/badge-google-cybersecurity.png" }
+    { name: "Google Cybersecurity Certificate", issuer: "Google", id: "RP0CHLB6IH9J", badge: "img/badge-google-cybersecurity.png" }
   ],
   publications: [
     { title: "Rethinking the Role of Artificial Intelligence in Requirements Lifecycle Management", date: "Jan 2026", link: "articles/rethinking-ai-requirements.html", bullets: ["Artificial intelligence is increasingly recognized as an effective resource for enhancing productivity in areas such as writing, summarization, and workflow automation. However, within requirements management, the quality of results is contingent upon establishing well-defined objectives at the outset.", "This article examines how AI can contribute to requirements management by consolidating requirements, generating documents suitable for review, and detecting potential issues early, all with the essential support of human oversight."] },
