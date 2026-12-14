@@ -1,5 +1,5 @@
 const RESUME_DATA = {
-  lastUpdated: "14 December 2026",
+  lastUpdated: "15 December 2026",
   profile: {
     name: "Lionel Lam Song Poh",
     jobTitle: "Independent Scholar",
@@ -144,11 +144,11 @@ const RESUME_DATA = {
           title: "Open Source Project",
           period: "2026 – Present<br>Singapore",
           bullets: [
-            "An open source, AI-augmented expense tracker: expenses are logged in plain language, and parsed by a large language model (Claude Haiku) in the cloud.",
-            "Evolved from a local proof of concept (using Phi-4) to a cloud-hosted web app, weighing locally-hosted against cloud-based language models on privacy, reliability, performance and cost.",
-            "Applies the CPMAI framework in practice: a clear separation between cognitive (AI) and deterministic components keeps the system predictable, trustworthy and auditable, with the user kept in the loop to review every entry before it is saved.",
-            "Delivered with lightweight project discipline: a decision record, specification and test plan updated before each change, design mockups before building, and semantic-versioned releases verified on actual devices after each deployment.",
-            "Uses AI-assisted requirements and specification work (Claude Code) with built-in traceability: the code cites the specification sections and decisions it implements, and each reviewed release ties its changelog, Git tag and document versions together."
+            "Designed and developed an open-source, AI-augmented expense tracker that enables users to record expenses in natural language, using Claude Haiku to interpret and structure entries through a cloud-based language model.",
+            "Evolved the solution from a locally hosted proof of concept using Phi-4 into a cloud-hosted web application, evaluating the trade-offs between local and cloud-based language models across privacy, reliability, performance and operating cost.",
+            "Applied the CPMAI framework to the solution architecture, separating AI-driven interpretation from deterministic application logic to improve predictability, trustworthiness and auditability, with human-in-the-loop controls.",
+            "Established a lightweight but disciplined delivery approach, maintaining decision records, specifications and test plans ahead of implementation changes. Used design mock-ups to validate proposed changes before development, with semantic-versioned releases verified on actual devices after deployment.",
+            "Introduced AI-assisted requirements engineering and specification development using Claude Code, with traceability between specifications, architectural decisions and implementation."
           ],
           links: [
             { label: "Project Home", url: "https://lionellam.github.io/hercules/" },
