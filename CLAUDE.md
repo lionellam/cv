@@ -13,12 +13,13 @@ How the site works is in `SITE_SPEC.md`; themes are in `THEMES.md`.
 
 The **Download CV** button (`index.html`, `js/layout-sidebar.js`) opens `files/lionellam-cv.pdf`.
 
-- **Source:** the owner's Claude Design file "Lionel Lam CV": https://claude.ai/artifact/FSnLD2G2N7rt9p7S45wTXr
+- **Source:** the owner's Claude Design file "LionelLam-CV-2027-v1-Master": https://claude.ai/artifact/VULdM5XpwAeyNUJYwYw41D
   It's private, so it only opens for the owner when signed in to Claude.
   It has five fixed A4 artboards: `project/Main.dc.html` (page 1) and `project/Page-2.dc.html` to `Page-5.dc.html`, with the layout in `project/canvas.json`.
 - **Editing:** the owner edits the design by hand, so read the latest version before every change and keep their edits. Text doesn't flow between pages, so check that each page still fits after a change. If a page is added or removed, update the "Page x of y" footers, the "Continues on the next page..." lines and `canvas.json`.
 - **The CV and the website differ on purpose in these ways:**
   - the CV has no Languages skills;
+  - the CV lists the Azure Fundamentals certification, and the website leaves it out;
   - the CV's PMI volunteer heading is "PMI Singapore Chapter", without dates;
   - the CV shows the owner's mobile number and personal email, by their choice.
 

@@ -1,5 +1,5 @@
 const RESUME_DATA = {
-  lastUpdated: "16 December 2026",
+  lastUpdated: "17 December 2026",
   profile: {
     name: "Lionel Lam Song Poh",
     jobTitle: "Independent Scholar",
