@@ -13,7 +13,7 @@ How the site works is in `SITE_SPEC.md`; themes are in `THEMES.md`.
 
 The **Download CV** button (`index.html`, `js/layout-sidebar.js`) opens `files/lionellam-cv.pdf`.
 
-- **Source:** the owner's Claude Design file "LionelLam-CV-2027-v1-Master": https://claude.ai/artifact/VULdM5XpwAeyNUJYwYw41D
+- **Source:** the owner's Claude Design file "LionelLam-CV-2027-v2-Master": https://claude.ai/artifact/LCFymfX2DZC7jJBNLiybfV
   It's private, so it only opens for the owner when signed in to Claude.
   It has five fixed A4 artboards: `project/Main.dc.html` (page 1) and `project/Page-2.dc.html` to `Page-5.dc.html`, with the layout in `project/canvas.json`.
 - **Editing:** the owner edits the design by hand, so read the latest version before every change and keep their edits. Text doesn't flow between pages, so check that each page still fits after a change. If a page is added or removed, update the "Page x of y" footers, the "Continues on the next page..." lines and `canvas.json`.

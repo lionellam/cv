@@ -3,7 +3,7 @@ const RESUME_DATA = {
   profile: {
     name: "Lionel Lam Song Poh",
     jobTitle: "Independent Scholar",
-    postnominals: "PMP, PMI-ACP, IIBA-AAC, PSM, PSPO",
+    postnominals: "PMP · PMI-ACP · IIBA-AAC · PSM · PSPO",
     contacts: [
 { label: "LLAM005@e.ntu.edu.sg", link: "mailto:LLAM005@e.ntu.edu.sg" },
       { label: "linkedin.com/in/lamsp", link: "https://linkedin.com/in/lamsp" }

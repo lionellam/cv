@@ -108,7 +108,7 @@ const RESUME_DATA = {
 profile: {
   name: "Lionel Lam Song Poh",
   jobTitle: "Independent Scholar",          // Displayed above your name in gold
-  postnominals: "PMP, PMI-ACP, ...",        // Displayed below your name
+  postnominals: "PMP · PMI-ACP · ...",        // Displayed below your name
   contacts: [
     { label: "email@example.com", link: "mailto:email@example.com" },
     { label: "linkedin.com/in/lamsp", link: "https://linkedin.com/in/lamsp" }
