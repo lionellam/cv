@@ -7,6 +7,7 @@
 These are in `CLAUDE.md`, and are repeated here because breaking one is hard to undo:
 
 - **Commit and push only when the owner asks.** Each approval covers one commit. A push updates the live website.
+- **Commit with the Git name and email already set on this machine.** Never set or override them, and never use a placeholder or made-up address as the commit's author: GitHub credits the commit to whoever's account has that address. Run the check in `CLAUDE.md` (Working rules) before pushing.
 - **This repository is public,** and files in it can be opened on the website. Don't add personal details beyond what's already published.
 - **Bump `lastUpdated` in `content.js`** with every CV content change.
 - **Leave the untracked `.claude/` folder alone.**
@@ -25,4 +26,4 @@ The owner uses Claude Code and Codex on the same folder.
 
 - "Claude" as the one doing the work means you. Claude Design is a separate product, where the owner keeps the CV's design.
 - The design is private. If you can't open it, ask the owner for its pages. Don't rebuild the CV PDF from anything else.
-- Sign commits as yourself, not as Claude.
+- Credit yourself, not Claude, in a `Co-Authored-By` line at the end of the commit message, using only your tool's official address (leave the line out if you don't know it). The commit's author stays as this machine's Git setting.

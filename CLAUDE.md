@@ -7,6 +7,7 @@ How the site works is in `SITE_SPEC.md`; themes are in `THEMES.md`.
 
 - Content lives in `content.js` (`RESUME_DATA`). Bump `lastUpdated` with every CV content change.
 - Commit and push only when the owner asks, one approval each time. After a push, check that the live file matches the local one.
+- Commit with the Git name and email already set on this machine. Never set or override them, and never use a placeholder or made-up address: GitHub credits a commit to whoever's account has that address. To credit an AI assistant, use a `Co-Authored-By` line. Before pushing, `git log @{u}.. --format='%ae%n%ce' | grep -vxcF "$(git config user.email)"` should print 0. If Git has no email set, stop and ask the owner.
 - Leave the untracked `.claude/` folder alone.
 
 ## The CV PDF and its Claude Design source
