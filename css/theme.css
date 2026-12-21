@@ -149,11 +149,15 @@
   html[data-theme^="glass"] .mobile-menu { background: var(--g-base); }
 }
 
-/* The backdrop is a fixed layer behind the page, as Safari on iPhone ignores fixed page backgrounds. */
+/* The backdrop is a fixed layer behind the page, as Safari on iPhone ignores fixed page backgrounds.
+   It reaches 160px past the top and bottom of the window (--g-backdrop-bleed), so its glows carry on behind Safari's
+   floating toolbar on iPhone (which sits below the window's bottom edge as the page measures it) and into the area
+   uncovered when the page is pulled past its ends. The glows are placed by the window's height (1vh), so at rest they
+   look the same as without the extra 160px. */
 [data-theme^="glass"] {
   background: var(--g-base);
-  --g-backdrop-y-unit: 1%;
-  --g-backdrop-bleed: 0px;
+  --g-backdrop-y-unit: 1vh;
+  --g-backdrop-bleed: 160px;
   --g-backdrop:
     radial-gradient(60% calc(40 * var(--g-backdrop-y-unit)) at 15% calc(var(--g-backdrop-bleed) + 20 * var(--g-backdrop-y-unit)), var(--g-blue) 0%, transparent 70%),
     radial-gradient(50% calc(35 * var(--g-backdrop-y-unit)) at 90% calc(var(--g-backdrop-bleed) + 35 * var(--g-backdrop-y-unit)), var(--g-pink) 0%, transparent 70%),
@@ -161,7 +165,7 @@
     radial-gradient(50% calc(30 * var(--g-backdrop-y-unit)) at 85% calc(var(--g-backdrop-bleed) + 90 * var(--g-backdrop-y-unit)), var(--g-amber) 0%, transparent 70%);
 }
 [data-theme^="glass"] body { background: transparent; }
-[data-theme^="glass"] body::after { content: ''; position: fixed; inset: 0; z-index: -2; background: var(--g-backdrop), var(--g-base); pointer-events: none; }
+[data-theme^="glass"] body::after { content: ''; position: fixed; inset: calc(-1 * var(--g-backdrop-bleed)) 0; z-index: -2; background: var(--g-backdrop), var(--g-base); pointer-events: none; }
 
 /* Floating surfaces get the frosted blur: the top bars, the side menu and the phone menu */
 [data-theme^="glass"] .sb-bar { background: var(--g-float); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
