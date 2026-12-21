@@ -154,7 +154,8 @@ ${hasReading ? readingSection() : ''}
   update();
 
   // Light / dark: the same saved preference as the classic layout
-  const base = (typeof SITE_CONFIG !== 'undefined' ? SITE_CONFIG.theme : null) || 'gold';
+  // The theme showing now, without -dark: the configured one, or one previewed with ?theme= on a local server
+  const base = document.documentElement.getAttribute('data-theme').replace(/-dark$/, '');
   const isDark = () => document.documentElement.getAttribute('data-theme').endsWith('-dark');
   const label = document.getElementById('sb-theme-label');
   label.textContent = isDark() ? 'Light mode' : 'Dark mode';

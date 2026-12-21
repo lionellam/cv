@@ -1,6 +1,6 @@
 # Theme Configuration
 
-The CV site supports three visual themes, each with a light and dark variant. The active theme is set in `config.js` and applies site-wide without any changes to the HTML or layout.
+The CV site supports four visual themes, each with a light and dark variant. The active theme is set in `config.js` and applies site-wide without any changes to the HTML or layout.
 
 ## How to Switch Themes
 
@@ -13,6 +13,8 @@ const SITE_CONFIG = {
 ```
 
 Save the file and reload the page in your browser.
+
+To try a theme without editing `config.js`, open the site from a local server and add `?theme=` to the address, for example `http://localhost:8080/?theme=glass`. This works on the reading list and article pages too, and is ignored on the live site.
 
 ---
 
@@ -27,19 +29,23 @@ A cool-toned theme with a light grey background, dark slate type, and electric b
 ### `paper` — Editorial, Minimal, Refined
 A stark white background with black type and deep red accents. Headings use a serif font for an editorial, print-inspired feel.
 
+### `glass` — Frosted, Light, Colourful
+From the Glass Theme in Hercules: see-through frosted glass over a soft backdrop of blue, pink, green and amber, with blue accents. The side menu and top bars blur what passes behind them, and the buttons are drawn as in Hercules: **Download CV** is a blue gradient capsule with white text, the links and the light/dark switch are frosted glass capsules, back to top is a round glass button, and the reading list's filters are a glass segmented control. With Reduce Transparency switched on in the device's settings, or in a browser without blur, the surfaces are solid.
+
 ---
 
 ## Dark Mode
 
 Each theme has a built-in dark variant. Visitors can toggle dark mode using the moon/sun button in the navigation bar. Their preference is saved automatically in the browser.
 
-The dark mode toggle works on top of whichever base theme is configured — so there are effectively six combinations:
+The dark mode toggle works on top of whichever base theme is configured — so there are effectively eight combinations:
 
 | Base Theme | Light | Dark |
 |---|---|---|
 | Gold | `gold` | `gold-dark` |
 | Slate | `slate` | `slate-dark` |
 | Paper | `paper` | `paper-dark` |
+| Glass | `glass` | `glass-dark` |
 
 ---
 
@@ -48,5 +54,5 @@ The dark mode toggle works on top of whichever base theme is configured — so t
 | File | Purpose |
 |---|---|
 | `config.js` | Sets the active base theme |
-| `css/theme.css` | Defines CSS variables for all six theme variants |
+| `css/theme.css` | Defines CSS variables for all eight theme variants, and the Glass theme's see-through surfaces |
 | `css/base.css` | Layout and structure — shared across all themes, not edited for theming |

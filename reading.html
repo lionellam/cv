@@ -11,7 +11,7 @@
   <script>
     // As on the article pages: the configured theme, in dark if the visitor chose dark on the CV
     (function () {
-      const base = (typeof SITE_CONFIG !== 'undefined' ? SITE_CONFIG.theme : null) || 'gold';
+      const base = (['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('theme')) || (typeof SITE_CONFIG !== 'undefined' ? SITE_CONFIG.theme : null) || 'gold';
       const theme = localStorage.getItem('theme-dark') === 'true' ? base + '-dark' : base;
       document.documentElement.setAttribute('data-theme', theme);
     })();

@@ -12,7 +12,7 @@
   <script>
     // Apply theme on load — respect saved dark/light preference, use config for base theme
     (function () {
-      const base = (typeof SITE_CONFIG !== 'undefined' ? SITE_CONFIG.theme : null) || 'gold';
+      const base = (['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('theme')) || (typeof SITE_CONFIG !== 'undefined' ? SITE_CONFIG.theme : null) || 'gold';
       const savedDark = localStorage.getItem('theme-dark');
       const theme = savedDark === 'true' ? base + '-dark' : base;
       document.documentElement.setAttribute('data-theme', theme);
@@ -306,7 +306,8 @@
 
       // Theme toggle (dark/light within current base theme)
       const btn = document.getElementById('theme-toggle');
-      const getBase = () => (typeof SITE_CONFIG !== 'undefined' ? SITE_CONFIG.theme : null) || 'gold';
+      // The theme showing now, without -dark: the configured one, or one previewed with ?theme= on a local server
+      const getBase = () => document.documentElement.getAttribute('data-theme').replace(/-dark$/, '');
       const applyTheme = (isDark) => {
         const t = isDark ? getBase() + '-dark' : getBase();
         document.documentElement.setAttribute('data-theme', t);
