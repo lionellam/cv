@@ -107,7 +107,7 @@ html:not([data-theme]) .sb-bar, [data-theme="gold"] .sb-bar, [data-theme="gold-d
   --text: #111111; --text-mid: #2c2c30; --text-muted: rgba(17,17,17,0.66); --text-faint: rgba(17,17,17,0.6);
   --gold: var(--accent); --gold-light: var(--accent-light);
   --g-base: #f4f5f8;
-  --g-blue: #b9d7ff; --g-pink: #ffd1e6; --g-green: #c9f2df; --g-amber: #ffe7b8;
+  --g-glow: #b9d7ff; /* the single glow behind the top left: pale blue */
   --g-float: rgba(255,255,255,0.32); --g-strong: rgba(255,255,255,0.72); --g-card: rgba(255,255,255,0.4); --g-control: rgba(255,255,255,0.55);
   --g-hi: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 1px rgba(255,255,255,0.25);
   --g-drop: 0 8px 24px rgba(30,40,70,0.13); --g-ctl-drop: 0 1px 3px rgba(30,40,70,0.12);
@@ -130,7 +130,7 @@ html:not([data-theme]) .sb-bar, [data-theme="gold"] .sb-bar, [data-theme="gold-d
   --text: #f2f2f4; --text-mid: #d4d4da; --text-muted: rgba(242,242,244,0.66); --text-faint: rgba(242,242,244,0.6);
   --gold: var(--accent); --gold-light: var(--accent-light);
   --g-base: #0d0e12;
-  --g-blue: #1f3a6b; --g-pink: #4a1f3d; --g-green: #12402f; --g-amber: #4a3712;
+  --g-glow: #5a4318; /* the single glow behind the top left: warm gold */
   --g-float: rgba(38,40,50,0.34); --g-strong: rgba(44,46,58,0.76); --g-card: rgba(38,40,50,0.42); --g-control: rgba(255,255,255,0.1);
   --g-hi: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 1px rgba(255,255,255,0.06);
   --g-drop: 0 10px 28px rgba(0,0,0,0.45); --g-ctl-drop: 0 1px 3px rgba(0,0,0,0.4);
@@ -157,11 +157,10 @@ html:not([data-theme]) .sb-bar, [data-theme="gold"] .sb-bar, [data-theme="gold-d
   background: var(--g-base);
   --g-backdrop-y-unit: 1%;
   --g-backdrop-bleed: 0px;
+  /* One soft glow behind the top left, fading into the plain base by the middle of the window
+     (design/glass-glow-options-mockup.html, option 3) */
   --g-backdrop:
-    radial-gradient(60% calc(40 * var(--g-backdrop-y-unit)) at 15% calc(var(--g-backdrop-bleed) + 20 * var(--g-backdrop-y-unit)), var(--g-blue) 0%, transparent 70%),
-    radial-gradient(50% calc(35 * var(--g-backdrop-y-unit)) at 90% calc(var(--g-backdrop-bleed) + 35 * var(--g-backdrop-y-unit)), var(--g-pink) 0%, transparent 70%),
-    radial-gradient(60% calc(40 * var(--g-backdrop-y-unit)) at 30% calc(var(--g-backdrop-bleed) + 85 * var(--g-backdrop-y-unit)), var(--g-green) 0%, transparent 70%),
-    radial-gradient(50% calc(30 * var(--g-backdrop-y-unit)) at 85% calc(var(--g-backdrop-bleed) + 90 * var(--g-backdrop-y-unit)), var(--g-amber) 0%, transparent 70%);
+    radial-gradient(90% calc(55 * var(--g-backdrop-y-unit)) at 12% var(--g-backdrop-bleed), var(--g-glow) 0%, transparent 70%);
 }
 [data-theme^="glass"] body { background: transparent; }
 [data-theme^="glass"] body::after { content: ''; position: fixed; inset: 0; z-index: -2; background: var(--g-backdrop), var(--g-base); pointer-events: none; }
@@ -185,8 +184,7 @@ html:not([data-theme]) .sb-bar, [data-theme="gold"] .sb-bar, [data-theme="gold-d
 @media (min-width: 1281px) {
   html[data-theme^="glass"] {
     --sb-frame-fill: var(--g-card); --sb-frame-edge: var(--border); --sb-frame-shadow: var(--g-hi), var(--g-pane-shadow);
-    --sb-gap-bg: radial-gradient(60% 40vh at 15% 20vh, var(--g-blue) 0%, transparent 70%), radial-gradient(50% 35vh at 90% 35vh, var(--g-pink) 0%, transparent 70%),
-                 radial-gradient(60% 40vh at 30% 85vh, var(--g-green) 0%, transparent 70%), radial-gradient(50% 30vh at 85% 90vh, var(--g-amber) 0%, transparent 70%), var(--g-base);
+    --sb-gap-bg: radial-gradient(90% 55vh at 12% 0, var(--g-glow) 0%, transparent 70%), var(--g-base);
   }
   [data-theme^="glass"] .sb-side { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

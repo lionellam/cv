@@ -317,14 +317,14 @@ All layout and component styles in `base.css` reference these tokens (e.g. `colo
 | `gold` | Warm, classic, professional | Warm gold (#7a6032) |
 | `slate` | Cool, modern, sharp | Electric blue (#2563eb) |
 | `paper` | Editorial, minimal, serif | Deep red (#b91c1c) |
-| `glass` | Frosted glass over a soft, colourful backdrop, from Hercules' Glass Theme | Blue (#0a5ad0, slightly darker than Hercules' #0a64e0); gold (#c9a96e) in dark |
+| `glass` | Frosted glass over a plain backdrop with one soft glow at the top left, from Hercules' Glass Theme | Blue (#0a5ad0, slightly darker than Hercules' #0a64e0); gold (#c9a96e) in dark |
 
 Each theme has a `-dark` variant (e.g. `gold-dark`).
 
 The `paper` theme also applies a serif font (`Georgia`) to the `<h1>` heading and uses a thinner top rule bar.
 
 The `glass` theme also changes surfaces, not just colours, in both layouts and on the reading list and article pages:
-- **Backdrop:** soft blue, pink, green and amber glows on a fixed layer behind the page (`body::after`). Each glow's colour is its own setting (`--g-blue`, `--g-pink`, `--g-green`, `--g-amber`), and `--g-backdrop` places them.
+- **Backdrop:** a single soft glow behind the top left, on a fixed layer behind the page (`body::after`), fading into the plain base colour (`--g-base`) by the middle of the window. It's pale blue in light and warm gold in dark (`--g-glow`), and `--g-backdrop` places it. Chosen from three options in `design/glass-glow-options-mockup.html` (option 3); before that there were four glows, in blue, pink, green and amber.
 - **Pulling past the ends (overscroll):** in the sidebar layout on wide screens (above 1,280px), the backdrop layer reaches 160px beyond the top and bottom of the window (`--g-backdrop-bleed`). When a trackpad or phone pulls past the top or bottom of the page (rubber banding), the glows carry on into the pulled area instead of stopping at a plain edge. The glows are placed by the window's height (`--g-backdrop-y-unit: 1vh`), so at rest they look the same as without the extra 160px. Elsewhere, the backdrop fills the window exactly.
 - **Frosted surfaces:** the side menu, the top bars and the phone menus are see-through and blur what passes behind them. The classic layout's phone menu is slightly see-through (80%) frosted glass. It sits inside the top bar, and browsers don't blur an element inside another blurred one, so the classic top bar's blur is on a layer behind it (`.site-nav::before`) rather than on the bar itself. With Reduce Transparency on, or without blur, that menu is solid. On wide screens the sidebar layout's column is one pane of glass with a soft shadow. The classic layout's cards are see-through, with rounded corners, and without blur so scrolling stays smooth.
 - **Buttons, as in Hercules** (drawn in `design/glass-buttons-mockup.html`):

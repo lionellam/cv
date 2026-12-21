@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CV · Glass glow options</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<!-- Each frame shows the real site (../index.html, Glass, sidebar layout). Only the backdrop's glows change: the
+     options' glows are added to each frame below. Open through a local server, e.g. http://localhost:8080/design/… -->
+<style>
+  body { margin: 0; padding: 32px; font-family: Inter, sans-serif; background: #e9eaee; color: #111; -webkit-font-smoothing: antialiased; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .lede { font-size: 14px; color: #555; max-width: 1100px; margin: 0 0 28px; line-height: 1.55; }
+  .row { margin-bottom: 36px; }
+  .row h2 { font-size: 16px; margin: 0 0 4px; }
+  .row p { font-size: 13px; color: #555; margin: 0 0 12px; max-width: 1100px; line-height: 1.5; }
+  .frames { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+  .cap { font-size: 12px; font-weight: 600; margin: 0 0 6px; color: #333; }
+  /* A wide screen (1440 × 900) at 30%, and a phone (375 × 812) at 42% */
+  .wide { width: 432px; height: 270px; }
+  .phone { width: 158px; height: 341px; }
+  .box { overflow: hidden; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.12); background: #fff; }
+  .wide iframe { width: 1440px; height: 900px; transform: scale(.3); }
+  .phone iframe { width: 375px; height: 812px; transform: scale(.42); }
+  iframe { border: 0; transform-origin: 0 0; display: block; }
+</style>
+</head>
+<body>
+<h1>Glass: plainer glows (option 3 chosen)</h1>
+<p class="lede">The live site in the Glass theme, with three versions of the backdrop's soft glows: the earlier four colours, option 2 (four glows in one colour) and option 3 (a single glow near the top). Light uses Glass's blue; dark uses its gold. Everything else on the page is unchanged.</p>
+
+<div id="rows"></div>
+
+<script>
+  // The backdrop's glows, as in css/theme.css: [width, height, x, y, colour], with height and y in hundredths of the window's height
+  const OPTIONS = [
+    { id: 'before', title: 'Before', text: 'Blue, pink, green and amber glows spread over the page (the site until option 3 was chosen).',
+      glows: { light: [['60%',40,'15%',20,'#b9d7ff'],['50%',35,'90%',35,'#ffd1e6'],['60%',40,'30%',85,'#c9f2df'],['50%',30,'85%',90,'#ffe7b8']],
+               dark:  [['60%',40,'15%',20,'#1f3a6b'],['50%',35,'90%',35,'#4a1f3d'],['60%',40,'30%',85,'#12402f'],['50%',30,'85%',90,'#4a3712']] } },
+    { id: 'mono', title: 'Option 2 · one colour, several glows',
+      text: 'The same four soft shapes, all in shades of the accent colour: pale blues in light, warm golds in dark. Calmer, and still clearly Glass.',
+      glows: { light: [['60%',40,'15%',20,'#b9d7ff'],['50%',35,'90%',35,'#d3e3ff'],['60%',40,'30%',85,'#c4dcff'],['50%',30,'85%',90,'#dbe8ff']],
+               dark:  [['60%',40,'15%',20,'#4a3712'],['50%',35,'90%',35,'#3a2c12'],['60%',40,'30%',85,'#45341a'],['50%',30,'85%',90,'#33270f']] } },
+    { id: 'single', title: 'Option 3 · a single glow near the top',
+      text: 'One soft glow behind the top left, fading into the plain background by the middle of the screen. The plainest; its plain lower half also hides the line above Safari\u2019s toolbar on iPhone.',
+      glows: { light: [['90%',55,'12%',0,'#b9d7ff']], dark: [['90%',55,'12%',0,'#5a4318']] } }
+  ];
+  const VIEWS = [['wide','light','Wide screen · light'],['wide','dark','Wide screen · dark'],['phone','light','Phone · light'],['phone','dark','Phone · dark']];
+
+  const U = 'var(--g-backdrop-y-unit)', B = 'var(--g-backdrop-bleed)';
+  const glow = ([w,h,x,y,c]) => `radial-gradient(${w} calc(${h} * ${U}) at ${x} calc(${B} + ${y} * ${U}), ${c} 0%, transparent 70%)`;
+  const glowVh = ([w,h,x,y,c]) => `radial-gradient(${w} ${h}vh at ${x} ${y}vh, ${c} 0%, transparent 70%)`;
+  function css(glows) {
+    if (!glows) return '';
+    return `html[data-theme="glass"]{--g-backdrop:${glows.light.map(glow)}!important}
+html[data-theme="glass-dark"]{--g-backdrop:${glows.dark.map(glow)}!important}
+@media (min-width:1281px){
+  html[data-theme="glass"]{--sb-gap-bg:${glows.light.map(glowVh)},var(--g-base)!important}
+  html[data-theme="glass-dark"]{--sb-gap-bg:${glows.dark.map(glowVh)},var(--g-base)!important}}`;
+  }
+
+  const rows = document.getElementById('rows');
+  for (const o of OPTIONS) {
+    const row = document.createElement('section'); row.className = 'row';
+    row.innerHTML = `<h2>${o.title}</h2><p>${o.text}</p><div class="frames"></div>`;
+    const frames = row.querySelector('.frames');
+    for (const [size, mode, label] of VIEWS) {
+      const wrap = document.createElement('div');
+      wrap.innerHTML = `<div class="cap">${label}</div><div class="box ${size}"><iframe title="${o.title}, ${label}" loading="lazy" src="../index.html?layout=sidebar&theme=glass"></iframe></div>`;
+      const frame = wrap.querySelector('iframe');
+      frame.addEventListener('load', () => {
+        const d = frame.contentDocument;
+        d.documentElement.dataset.theme = mode === 'dark' ? 'glass-dark' : 'glass';
+        const s = d.createElement('style'); s.textContent = css(o.glows); d.head.appendChild(s);
+      });
+      frames.appendChild(wrap);
+    }
+    rows.appendChild(row);
+  }
+</script>
+</body>
+</html>
