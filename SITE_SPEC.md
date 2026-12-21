@@ -319,7 +319,7 @@ The `paper` theme also applies a serif font (`Georgia`) to the `<h1>` heading an
 
 The `glass` theme also changes surfaces, not just colours, in both layouts and on the reading list and article pages:
 - **Backdrop:** soft blue, pink, green and amber glows on a fixed layer behind the page (`body::after`; the sidebar layout uses `body::before` for its column).
-- **Frosted surfaces:** the side menu, the top bars and the phone menus are see-through and blur what passes behind them. On wide screens the sidebar layout's column is one pane of glass with a soft shadow. The classic layout's cards are see-through, with rounded corners, and without blur so scrolling stays smooth.
+- **Frosted surfaces:** the side menu, the top bars and the sidebar layout's phone menu are see-through and blur what passes behind them. The classic layout's phone menu is solid: it sits inside the top bar, which has its own blur, and browsers don't blur an element inside another blurred one, so the page showed through it. On wide screens the sidebar layout's column is one pane of glass with a soft shadow. The classic layout's cards are see-through, with rounded corners, and without blur so scrolling stays smooth.
 - **Buttons, as in Hercules** (drawn in `design/glass-buttons-mockup.html`):
   - **Download CV** and the classic layout's main buttons: a blue gradient capsule with white text in light, and a gold gradient capsule with dark text in dark.
   - Links (Read article, Download PDF, a project's links, the full reading list): frosted glass capsules with a grey-blue edge and text in the text colour; the icon stays blue. Pointing at one brightens the glass.

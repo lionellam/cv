@@ -153,7 +153,9 @@
 
 /* Floating surfaces get the frosted blur: the top bars, the side menu and the phone menu */
 [data-theme^="glass"] .site-nav, [data-theme^="glass"] .sb-bar { background: var(--g-float); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
-[data-theme^="glass"] .mobile-menu { background: var(--g-strong); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
+/* The classic layout's phone menu sits inside the top bar, which has its own blur, and browsers don't blur an element inside
+   another blurred one, so the page showed through and the menu was hard to read. It's solid instead */
+[data-theme^="glass"] .mobile-menu { background: var(--g-base); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: var(--g-drop); }
 [data-theme^="glass"] .sb-side { background: var(--g-float); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
 @media (max-width: 900px) {
   [data-theme^="glass"] .sb-side { background: var(--g-strong); }
