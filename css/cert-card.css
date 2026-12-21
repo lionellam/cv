@@ -79,5 +79,7 @@
   .cert-card, .leaving .cert-card { animation: none; }
   .cert-item, .cert-item:hover { transition: none; transform: none; }
 }
-/* While the card is open, the page behind doesn't scroll */
+/* While the card is open, the page behind doesn't scroll. The scrollbar's space stays reserved at all times, so the page
+   doesn't widen and shift sideways when the scrollbar goes away (on desktops where the scrollbar takes up its own strip) */
+html { scrollbar-gutter: stable; }
 html.cert-card-open { overflow: hidden; }
