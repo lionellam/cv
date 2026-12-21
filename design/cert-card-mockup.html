@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certifications · a card with the enlarged badge</title>
+<style>
+  body { margin: 0; padding: 28px; font: 14px -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: #202532; background: #e9eaee; }
+  h1 { font-size: 21px; margin: 0 0 6px; } h2 { font-size: 16px; margin: 28px 0 10px; }
+  .lede { color: #555; max-width: 1080px; line-height: 1.55; margin: 0 0 8px; }
+  .row { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
+  .cap { font-size: 13px; font-weight: 700; margin: 0 0 6px; } .cap span { font-weight: 400; color: #555; }
+  /* The real site: a 1,440 × 780 Mac window shown at 45%, and a 390 × 844 iPhone shown at 60% */
+  .mac { width: 648px; height: 351px; overflow: hidden; border-radius: 10px; position: relative; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.08); background: #fff; }
+  .mac iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 780px; border: 0; transform: scale(.45); transform-origin: top left; }
+  .phone { width: 234px; height: 506px; overflow: hidden; border-radius: 26px; position: relative; box-shadow: 0 0 0 6px #1b1d22, 0 8px 22px rgba(0,0,0,.18); background: #fff; margin: 6px; }
+  .phone iframe { position: absolute; top: 0; left: 0; width: 390px; height: 844px; border: 0; transform: scale(.6); transform-origin: top left; }
+  ul { color: #444; line-height: 1.6; max-width: 1080px; padding-left: 18px; } li { margin-bottom: 4px; }
+  button.replay { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid #c5c8d0; background: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Certifications · a card with the enlarged badge</h1>
+<p class="lede">The real site, with each certification made clickable. Clicking one opens a card like Hercules' day card on the Summary screen: the badge large, then the name, who issued it and its credential ID, with a Close button at the bottom. On a phone the card slides up from the bottom; on wider screens it appears in the middle, as Hercules' cards do. Each frame shows the PMP card open. You can click the page behind to close it, then click any other certification to try it.</p>
+<p><button class="replay" id="replay">Open the PMP card again in every frame</button></p>
+
+<h2>Sidebar layout · Mac</h2>
+<div class="row">
+  <div><p class="cap">Glass <span>· light</span></p><div class="mac"><iframe data-dark="0" src="../index.html?theme=glass&amp;layout=sidebar"></iframe></div></div>
+  <div><p class="cap">Glass <span>· dark</span></p><div class="mac"><iframe data-dark="1" src="../index.html?theme=glass&amp;layout=sidebar"></iframe></div></div>
+</div>
+
+<h2>Classic layout · Mac</h2>
+<div class="row">
+  <div><p class="cap">Glass <span>· light</span></p><div class="mac"><iframe data-dark="0" src="../index.html?theme=glass&amp;layout=classic"></iframe></div></div>
+  <div><p class="cap">Gold <span>· light, for the other themes</span></p><div class="mac"><iframe data-dark="0" src="../index.html?theme=gold&amp;layout=classic"></iframe></div></div>
+</div>
+
+<h2>iPhone · the card slides up from the bottom</h2>
+<div class="row">
+  <div><p class="cap">Sidebar <span>· Glass light</span></p><div class="phone"><iframe data-dark="0" src="../index.html?theme=glass&amp;layout=sidebar"></iframe></div></div>
+  <div><p class="cap">Sidebar <span>· Glass dark</span></p><div class="phone"><iframe data-dark="1" src="../index.html?theme=glass&amp;layout=sidebar"></iframe></div></div>
+  <div><p class="cap">Classic <span>· Glass light</span></p><div class="phone"><iframe data-dark="0" src="../index.html?theme=glass&amp;layout=classic"></iframe></div></div>
+  <div><p class="cap">Classic <span>· Gold dark</span></p><div class="phone"><iframe data-dark="1" src="../index.html?theme=gold&amp;layout=classic"></iframe></div></div>
+</div>
+
+<ul>
+  <li><b>Making them clickable:</b> each certification gets a pointer cursor, and on hover its name turns the accent colour (the card lifts slightly in the classic layout). They can be reached with the Tab key and opened with Enter, for keyboard users.</li>
+  <li><b>The card:</b> the badge at 200 pixels (180 on a phone), about three times its size on the page; in dark, it sits on the same white rounded backing as on the page, so the badge's colours stay true. Below it, the name, who issued it, and the credential ID on its own line.</li>
+  <li><b>Look:</b> in Glass, a frosted card with rounded corners and a Close button that's a glass capsule, as in Hercules. In the other themes, a plain card with the theme's gold line along the top, as the certifications on the page have, and an outlined Close button like Download CV in those themes.</li>
+  <li><b>Closing:</b> the Close button, a click on the page behind, or the Escape key. Focus goes back to the certification that opened it. While the card is open, the page behind doesn't scroll.</li>
+  <li><b>Motion:</b> on a phone it slides up and back down; wider, it fades in while growing slightly. With Reduce Motion on, it only fades.</li>
+  <li><b>One thing to know:</b> the Google Cybersecurity badge image is small (160 pixels), so enlarged it looks a little soft on sharp screens. The others are 400 pixels or more and stay crisp. A larger copy from Google would fix it.</li>
+</ul>
+
+<script>
+/* The card, added to each frame for this mockup only */
+const CSS = `
+  .cert-item, .sb-cert { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+  .cert-item:hover { transform: translateY(-2px); }
+  .cert-item:hover .cert-name, .sb-cert:hover .sb-cert-name { color: var(--accent); }
+  .cert-item:focus-visible, .sb-cert:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .cc-backdrop { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.4); animation: cc-fade .3s ease-out; }
+  .cc-card { width: calc(100% - 32px); max-width: 400px; box-sizing: border-box; padding: 28px 24px 20px; text-align: center; outline: none;
+             background: var(--white); border: 1px solid var(--border-light); border-top: 4px solid var(--gold); border-radius: 4px;
+             box-shadow: 0 18px 50px rgba(0,0,0,.25); animation: cc-grow .3s cubic-bezier(.32,.72,0,1); font-family: inherit; }
+  .cc-badge { width: 200px; height: 200px; object-fit: contain; display: block; margin: 0 auto 18px; }
+  [data-theme$="-dark"] .cc-badge { background: rgba(255,255,255,.92); border-radius: 16px; padding: 12px; box-sizing: border-box; width: 212px; height: 212px; }
+  .cc-name { font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--heading-mid); margin: 0 0 6px; letter-spacing: -0.01em; }
+  .cc-issuer { font-size: 14px; color: var(--text-muted); margin: 0; }
+  .cc-id { display: flex; justify-content: space-between; gap: 12px; margin: 18px 0 0; padding: 12px 2px; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); font-size: 14px; text-align: left; }
+  .cc-id span { color: var(--text-faint); } .cc-id strong { color: var(--heading-mid); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .cc-close { display: block; width: 100%; margin-top: 18px; padding: 11px 12px; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+              color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 4px; cursor: pointer; }
+  .cc-close:hover { background: var(--accent); color: var(--bg); }
+
+  /* Glass: a frosted card and a glass capsule Close button, as in Hercules */
+  [data-theme^="glass"] .cc-backdrop { background: rgba(10,14,30,.18); }
+  [data-theme="glass-dark"] .cc-backdrop { background: rgba(0,0,0,.38); }
+  [data-theme^="glass"] .cc-card { background: var(--g-strong); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); border: 1px solid var(--g-ctl-edge);
+    border-radius: 34px; box-shadow: var(--g-hi), var(--g-drop), 0 24px 60px rgba(30,40,70,.18); padding: 30px 22px 18px; }
+  [data-theme="glass-dark"] .cc-card { box-shadow: var(--g-hi), var(--g-drop), 0 24px 60px rgba(0,0,0,.5); }
+  [data-theme^="glass"] .cc-id { border-color: var(--g-ctl-edge); }
+  [data-theme^="glass"] .cc-close { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 600; padding: 12px; border-radius: 999px;
+    color: var(--text); background: var(--g-control); border: 1px solid var(--g-ctl-edge); box-shadow: var(--g-hi), var(--g-ctl-drop); }
+  [data-theme^="glass"] .cc-close:hover { background: var(--g-hover); color: var(--text); }
+
+  /* Phones: a sheet that slides up from the bottom */
+  @media (max-width: 600px) {
+    .cc-backdrop { align-items: flex-end; }
+    .cc-card { width: 100%; max-width: none; border-radius: 20px 20px 0 0; border-left: 0; border-right: 0; border-bottom: 0;
+               padding-bottom: calc(env(safe-area-inset-bottom) + 20px); animation-name: cc-up; }
+    .cc-badge { width: 180px; height: 180px; } [data-theme$="-dark"] .cc-badge { width: 192px; height: 192px; }
+    [data-theme^="glass"] .cc-card { width: calc(100% - 16px); margin-bottom: calc(env(safe-area-inset-bottom) + 8px); border-radius: 34px; border: 1px solid var(--g-ctl-edge); }
+  }
+  .cc-backdrop.leaving { animation: cc-fade-out .2s ease-in forwards; pointer-events: none; }
+  .leaving .cc-card { animation: cc-shrink .2s ease-in forwards; }
+  @media (max-width: 600px) { .leaving .cc-card { animation: cc-down .2s cubic-bezier(.4,0,1,1) forwards; } }
+  @keyframes cc-fade { from { opacity: 0; } } @keyframes cc-fade-out { to { opacity: 0; } }
+  @keyframes cc-grow { from { opacity: 0; transform: scale(.97); } } @keyframes cc-shrink { to { opacity: 0; transform: scale(.97); } }
+  @keyframes cc-up { from { transform: translateY(100%); } } @keyframes cc-down { to { transform: translateY(100%); } }
+  @media (prefers-reduced-motion: reduce) { .cc-card, .leaving .cc-card { animation: none; } }
+`;
+
+function setUp(f) {
+  const w = f.contentWindow, doc = f.contentDocument;
+  const t = doc.documentElement.getAttribute('data-theme').replace(/-dark$/, '');
+  doc.documentElement.setAttribute('data-theme', f.dataset.dark === '1' ? t + '-dark' : t);
+  const s = doc.createElement('style'); s.textContent = CSS; doc.head.appendChild(s);
+  const certs = w.eval('RESUME_DATA').certifications;
+  const host = doc.getElementById('sidebar-root') || doc.body;
+
+  function open(i, opener, instant) {
+    const c = certs[i];
+    const back = doc.createElement('div'); back.className = 'cc-backdrop';
+    if (instant) back.style.animation = 'none';
+    back.innerHTML = `<div class="cc-card" role="dialog" aria-modal="true" aria-label="${c.name}" tabindex="-1"${instant ? ' style="animation:none"' : ''}>
+      <img class="cc-badge" src="${c.badge}" alt="">
+      <h2 class="cc-name">${c.name}</h2>
+      <p class="cc-issuer">${c.issuer}</p>
+      <p class="cc-id"><span>Credential ID</span><strong>${c.id}</strong></p>
+      <button type="button" class="cc-close">Close</button></div>`;
+    host.appendChild(back);
+    const card = back.firstElementChild;
+    card.focus({ preventScroll: true });
+    const close = () => {
+      if (back.classList.contains('leaving')) return;
+      back.style.animation = ''; card.style.animation = '';
+      back.classList.add('leaving');
+      setTimeout(() => { back.remove(); if (opener) opener.focus({ preventScroll: true }); }, 200);
+    };
+    back.addEventListener('click', (e) => { if (e.target === back) close(); });
+    card.querySelector('.cc-close').addEventListener('click', close);
+    w.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { w.removeEventListener('keydown', esc); close(); } });
+  }
+  f.openFirst = (instant) => {
+    doc.querySelectorAll('.cc-backdrop').forEach((b) => b.remove());
+    const first = doc.querySelector('.sb-cert, .cert-item');
+    first.scrollIntoView({ block: 'center' });
+    open(0, first, instant);
+  };
+  doc.querySelectorAll('.sb-cert, .cert-item').forEach((el, i) => {
+    el.tabIndex = 0; el.setAttribute('role', 'button');
+    el.addEventListener('click', () => open(i, el));
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i, el); } });
+  });
+  setTimeout(() => f.openFirst(true), 300);
+}
+document.querySelectorAll('iframe').forEach((f) => f.addEventListener('load', () => setUp(f)));
+document.getElementById('replay').addEventListener('click', () => document.querySelectorAll('iframe').forEach((f) => f.openFirst && f.openFirst(false)));
+</script>
+</body>
+</html>

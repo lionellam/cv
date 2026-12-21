@@ -45,10 +45,12 @@ Project-CV/
 │   ├── theme.css       # Colour tokens for all themes (light + dark variants)
 │   ├── base.css        # Classic layout: layout, typography, component styles
 │   ├── layout-sidebar.css  # Sidebar layout styles (used instead of base.css)
-│   └── reading.css     # Reading list covers (the CV section and reading.html)
+│   ├── reading.css     # Reading list covers (the CV section and reading.html)
+│   └── cert-card.css   # The certification card, in both layouts
 ├── js/
 │   ├── layout-sidebar.js   # Draws the sidebar layout from content.js
-│   └── reading.js      # Reading list helpers (covers, dates), shared with reading.html
+│   ├── reading.js      # Reading list helpers (covers, dates), shared with reading.html
+│   └── cert-card.js    # Opens the certification card, in both layouts
 ├── files/
 │   ├── lionellam-cv.pdf    # Downloadable CV PDF
 │   └── hercules-product-brief.pdf  # Project Hercules Product Brief, linked from its project
@@ -216,7 +218,11 @@ certifications: [
 ]
 ```
 
-In the classic layout, displayed as a 4-column grid (2-column on tablet, 1-column on mobile) with 80px badges. In the sidebar layout, two per row (one on phones), each with a 56px badge beside its name, large enough for the badge lettering to be read. To add a certification: add the badge image to `img/`, then add a new object to this array.
+In the classic layout, displayed as a 4-column grid (2-column on tablet, 1-column on mobile) with 80px badges. In the sidebar layout, two per row (one on phones), each with a 56px badge beside its name, large enough for the badge lettering to be read.
+
+In both layouts, each certification can be clicked (or reached with Tab and opened with Enter) to open a card, like Hercules' day card (`css/cert-card.css`, `js/cert-card.js`; mockup `design/cert-card-mockup.html`). The card shows the badge enlarged to 200px (180px on phones; in dark, on a white backing, as on the page), the name, who issued it, the credential ID on its own line, and a Close button at the bottom. On phones (600px and narrower) it slides up from the bottom; wider, it fades in, centred. The Close button, a click on the page behind or Escape closes it, and the page behind doesn't scroll while it's open. In Glass it's a frosted card with a glass capsule Close button; in the other themes a plain card with the gold line along the top and an outlined Close button. Badge images should be at least 400px square, so they stay sharp enlarged.
+
+To add a certification: add the badge image to `img/`, then add a new object to this array.
 
 ---
 

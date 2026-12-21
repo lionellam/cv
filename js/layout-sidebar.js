@@ -97,8 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
       </section>
 
       <section id="certifications"><h2 class="sb-heading">Certifications</h2>
-        <div class="sb-certs">${d.certifications.map((c) => `
-          <div class="sb-cert"><img src="${c.badge}" alt="${c.name}"><div><div class="sb-cert-name">${c.name}</div><div class="sb-cert-issuer">${c.issuer} · ID ${c.id}</div></div></div>`).join('')}</div>
+        <div class="sb-certs">${d.certifications.map((c, i) => `
+          <div class="sb-cert" data-cert="${i}" tabindex="0" role="button" aria-label="${c.name}: show the badge and credential ID"><img src="${c.badge}" alt="${c.name}"><div><div class="sb-cert-name">${c.name}</div><div class="sb-cert-issuer">${c.issuer} · ID ${c.id}</div></div></div>`).join('')}</div>
       </section>
 
       <section id="publications"><h2 class="sb-heading">Publications</h2>
