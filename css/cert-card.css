@@ -4,11 +4,22 @@
    like Hercules' day card. On phones it slides up from the bottom; wider, it appears in the middle. js/cert-card.js
    ============================================================ */
 
-/* The certifications on the page look clickable */
-.cert-item, .sb-cert { cursor: pointer; transition: transform .15s ease; }
-.cert-item:hover { transform: translateY(-2px); }
-.cert-item:hover .cert-name, .sb-cert:hover .sb-cert-name { color: var(--accent); }
+/* The certifications on the page look clickable. Hover effects only with a mouse or trackpad, so they don't stick after a tap
+   on a touch screen; the outline only for keyboard users */
+.cert-item, .sb-cert { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .15s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .cert-item:hover { transform: translateY(-2px); }
+  .cert-item:hover .cert-name, .sb-cert:hover .sb-cert-name { color: var(--accent); }
+}
+.cert-item:focus, .sb-cert:focus { outline: none; }
 .cert-item:focus-visible, .sb-cert:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* A tapped or clicked certification lights up briefly as its card opens, then fades, like a tapped day under Hercules'
+   Daily figures. The class is set by js/cert-card.js */
+.cert-item::after, .sb-cert::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: color-mix(in srgb, var(--text) 10%, transparent); }
+.sb-cert::after { inset: -6px -8px; border-radius: 10px; }
+.cert-item.tapped::after, .sb-cert.tapped::after { animation: cert-tapped .5s ease-out; }
+@keyframes cert-tapped { 0%, 40% { opacity: 1; } 100% { opacity: 0; } }
 
 /* Above everything else, the classic menu bar (100) and its gold line (101) included */
 .cert-card-backdrop { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;

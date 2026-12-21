@@ -1,13 +1,14 @@
 // Certification card, in both layouts (design/cert-card-mockup.html; styles in css/cert-card.css).
 // Clicking a certification, or pressing Enter on it, opens a card with its badge enlarged, its name, who issued it
 // and its credential ID. The Close button, a click on the page behind or Escape closes it, and focus goes back to the
-// certification that opened it.
+// certification that opened it, if it was opened from the keyboard. A tap or click lights the certification up briefly instead,
+// so nothing stays highlighted on a touch screen.
 (function () {
   const LEAVE_MS = 200; // matches the closing animation in css/cert-card.css
   const CERTS = '.cert-item, .sb-cert';
   let openCard = null;
 
-  function open(i, opener) {
+  function open(i, opener, byKey) {
     const c = RESUME_DATA.certifications[i];
     if (!c || openCard) return;
     const back = document.createElement('div');
@@ -36,7 +37,7 @@
         back.remove();
         openCard = null;
         document.documentElement.classList.remove('cert-card-open');
-        if (opener) opener.focus({ preventScroll: true });
+        if (opener && byKey) opener.focus({ preventScroll: true });
       }, LEAVE_MS);
     }
     function onKey(e) {
@@ -57,11 +58,17 @@
   }
   document.addEventListener('click', (e) => {
     const el = certFrom(e.target);
-    if (el) open(Number(el.dataset.cert), el);
+    if (!el) return;
+    // Restarts the brief highlight (css/cert-card.css), even on a second tap straight after the first
+    el.classList.remove('tapped');
+    void el.offsetWidth;
+    el.classList.add('tapped');
+    el.addEventListener('animationend', () => el.classList.remove('tapped'), { once: true });
+    open(Number(el.dataset.cert), el, false);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const el = certFrom(e.target);
-    if (el) { e.preventDefault(); open(Number(el.dataset.cert), el); }
+    if (el) { e.preventDefault(); open(Number(el.dataset.cert), el, true); }
   });
 })();
