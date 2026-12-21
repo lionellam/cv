@@ -30,7 +30,7 @@ A cool-toned theme with a light grey background, dark slate type, and electric b
 A stark white background with black type and deep red accents. Headings use a serif font for an editorial, print-inspired feel.
 
 ### `glass` — Frosted, Light, Colourful
-From the Glass Theme in Hercules: see-through frosted glass over a soft backdrop of blue, pink, green and amber, with blue accents. The side menu and top bars blur what passes behind them, and the buttons are drawn as in Hercules: **Download CV** is a blue gradient capsule with white text, the links and the light/dark switch are frosted glass capsules, back to top is a round glass button, and the reading list's filters are a glass segmented control. With Reduce Transparency switched on in the device's settings, or in a browser without blur, the surfaces are solid.
+From the Glass Theme in Hercules: see-through frosted glass over a soft backdrop of blue, pink, green and amber, with blue accents in light and gold accents in dark. The side menu and top bars blur what passes behind them, and the buttons are drawn as in Hercules: **Download CV** is a blue gradient capsule with white text (gold with dark text in dark), the links and the light/dark switch are frosted glass capsules, back to top is a round glass button, and the reading list's filters are a glass segmented control. With Reduce Transparency switched on in the device's settings, or in a browser without blur, the surfaces are solid.
 
 ---
 

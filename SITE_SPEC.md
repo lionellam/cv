@@ -311,7 +311,7 @@ All layout and component styles in `base.css` reference these tokens (e.g. `colo
 | `gold` | Warm, classic, professional | Warm gold (#7a6032) |
 | `slate` | Cool, modern, sharp | Electric blue (#2563eb) |
 | `paper` | Editorial, minimal, serif | Deep red (#b91c1c) |
-| `glass` | Frosted glass over a soft, colourful backdrop, from Hercules' Glass Theme | Blue (#0a64e0; #6fb0ff in dark) |
+| `glass` | Frosted glass over a soft, colourful backdrop, from Hercules' Glass Theme | Blue (#0a64e0); gold (#c9a96e) in dark |
 
 Each theme has a `-dark` variant (e.g. `gold-dark`).
 
@@ -321,12 +321,13 @@ The `glass` theme also changes surfaces, not just colours, in both layouts and o
 - **Backdrop:** soft blue, pink, green and amber glows on a fixed layer behind the page (`body::after`; the sidebar layout uses `body::before` for its column).
 - **Frosted surfaces:** the side menu, the top bars and the phone menus are see-through and blur what passes behind them. On wide screens the sidebar layout's column is one pane of glass with a soft shadow. The classic layout's cards are see-through, with rounded corners, and without blur so scrolling stays smooth.
 - **Buttons, as in Hercules** (drawn in `design/glass-buttons-mockup.html`):
-  - **Download CV** and the classic layout's main buttons: a blue gradient capsule with white text, the same in light and dark.
+  - **Download CV** and the classic layout's main buttons: a blue gradient capsule with white text in light, and a gold gradient capsule with dark text in dark.
   - Links (Read article, Download PDF, a project's links, the full reading list): frosted glass capsules with a grey-blue edge and text in the text colour; the icon stays blue. Pointing at one brightens the glass.
   - The light/dark switch: a small glass capsule.
   - Back to top: a round frosted glass button.
   - The reading list's filters: a raised glass track with a lit thumb on the chosen filter.
 - **Solid when asked:** with Reduce Transparency on, or in a browser without blur, the surfaces are drawn solid.
+- **Gold in dark:** dark Glass uses gold accents (`#c9a96e`, the gold theme's dark gold) in place of blue, on the same backdrop (drawn in `design/glass-dark-gold-mockup.html`, option B). Light Glass keeps Hercules' blue.
 - `--bg` stays solid in this theme, because it's also the text colour on accent-coloured buttons.
 
 ### 5.3 Changing the active theme

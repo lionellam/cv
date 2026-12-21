@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CV · Dark Glass with gold accents</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<!-- The site's own dark Glass colours; each panel below changes only the accent (and in C the backdrop) -->
+<link rel="stylesheet" href="../css/theme.css" />
+<style>
+  body { margin: 0; padding: 32px; font-family: Inter, sans-serif; background: #e9eaee; color: #111; -webkit-font-smoothing: antialiased; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .lede { font-size: 14px; color: #555; max-width: 980px; margin: 0 0 24px; line-height: 1.55; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 1500px; }
+  .cap { font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+  .cap span { font-weight: 400; color: #555; }
+
+  /* One screen of the sidebar layout, at about two thirds of its size */
+  .shot { border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 170px 1fr; height: 560px; font-size: 12px;
+          background: var(--g-backdrop), var(--g-base); color: var(--text); }
+  .side { padding: 20px 16px; display: flex; flex-direction: column; gap: 10px; background: var(--g-card); border-right: 1px solid var(--border-light); }
+  .title { font-size: 8.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .name { font-size: 16px; font-weight: 700; color: var(--heading); line-height: 1.15; margin-top: -4px; }
+  .post { font-size: 8.5px; color: var(--text-muted); }
+  .nav { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; font-size: 10px; color: var(--text-muted); }
+  .nav span { padding-left: 8px; border-left: 2px solid transparent; }
+  .nav .on { color: var(--heading); font-weight: 600; border-left-color: var(--accent); }
+  .bottom { margin-top: auto; display: flex; flex-direction: column; gap: 9px; }
+  .main-btn { font-size: 9px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-align: center; padding: 7px; border-radius: 999px; }
+  .switch { align-self: flex-start; display: inline-flex; gap: 5px; align-items: center; font-size: 9.5px; padding: 4px 10px; border-radius: 999px;
+            color: var(--text); background: var(--g-control); border: 1px solid var(--g-ctl-edge); box-shadow: var(--g-hi), var(--g-ctl-drop); }
+  .last { font-size: 8px; color: var(--text-faint); }
+  .col { padding: 22px 24px; background: var(--g-card); }
+  .h { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--heading); margin-bottom: 14px; }
+  .h::after { content: ''; flex: 1; height: 1px; background: var(--border-light); }
+  .org { font-size: 11.5px; font-weight: 600; color: var(--heading); }
+  .role { font-size: 10px; color: var(--accent); margin: 2px 0 8px; }
+  ul { margin: 0 0 10px; padding: 0; list-style: none; }
+  li { position: relative; padding-left: 12px; margin-bottom: 6px; line-height: 1.5; color: var(--text-mid); font-size: 10.5px; }
+  li::before { content: '•'; position: absolute; left: 0; color: var(--accent-light); font-weight: 700; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; padding: 3px 10px; border-radius: 999px; color: var(--text);
+          background: var(--g-control); border: 1px solid var(--g-ctl-edge); box-shadow: var(--g-hi), var(--g-ctl-drop); }
+  .pill svg { color: var(--accent); }
+  .seg { display: inline-flex; padding: 2px; border-radius: 999px; background: var(--g-seg-bg); border: 1px solid var(--g-seg-edge); box-shadow: var(--g-seg-lift); margin-top: 14px; }
+  .seg span { font-size: 9.5px; padding: 3px 10px; border-radius: 999px; color: var(--text-muted); }
+  .seg .on { background: var(--g-seg-thumb); color: var(--text); font-weight: 600; box-shadow: var(--g-hi), var(--g-seg-thumb-drop); }
+  .lbl { font-size: 9px; color: var(--text-faint); margin-top: 14px; }
+  svg { width: 11px; height: 11px; }
+
+  /* A: as live now, blue */
+  .a .main-btn { color: #fff; border: 1px solid rgba(255,255,255,.35); background: linear-gradient(180deg, rgba(60,140,255,.96), rgba(10,100,224,.96));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(10,100,224,.3); }
+  /* B and C: the gold of the gold theme's dark mode (#c9a96e), with a brighter gold for bullet dots so they still show on glass */
+  .b, .c { --accent: #c9a96e; --accent-light: #b8914f; }
+  .b .main-btn, .c .main-btn { color: #1c1408; border: 1px solid rgba(255,240,210,.4); background: linear-gradient(180deg, rgba(226,200,146,.97), rgba(184,145,79,.97));
+    box-shadow: inset 0 1px 0 rgba(255,250,235,.55), 0 4px 14px rgba(201,169,110,.28); }
+  /* C: the blue glow, top left, becomes a deep bronze, so nothing blue is left */
+  .c { --g-backdrop: radial-gradient(60% 40% at 15% 20%, #4a3a1c 0%, transparent 70%), radial-gradient(50% 35% at 90% 35%, #4a1f3d 0%, transparent 70%),
+                     radial-gradient(60% 40% at 30% 85%, #12402f 0%, transparent 70%), radial-gradient(50% 30% at 85% 90%, #4a3712 0%, transparent 70%); }
+  .note { font-size: 13px; color: #444; max-width: 1100px; line-height: 1.6; margin-top: 22px; }
+  .note li { color: #444; font-size: 13px; padding-left: 0; }
+  .note li::before { content: none; }
+</style>
+</head>
+<body>
+<h1>Dark Glass with gold accents</h1>
+<p class="lede">The sidebar layout in dark Glass, at about two thirds of its size. A is the live site now. B and C use the gold from the gold theme's dark mode in place of blue. Light Glass stays blue in all three.</p>
+<div class="grid" id="grid"></div>
+<ul class="note">
+  <li><b>What turns gold:</b> the job title, the marker beside the current section, the role under each employer, bullet dots, link icons, and the Download CV button.</li>
+  <li><b>Download CV in gold:</b> a gold gradient capsule with dark text, built like Hercules' blue one. White text on gold is too faint to read easily.</li>
+  <li><b>Unchanged:</b> the glass itself, the switch, the link capsules and the filters, which have no accent colour.</li>
+  <li><b>B or C:</b> B keeps the backdrop as it is, with its blue glow at the top left. C swaps that glow for a deep bronze, so the page has no blue left and feels warmer.</li>
+</ul>
+<script>
+  const web = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>';
+  const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const shot = (k, t, s) => `<div><p class="cap">${t} <span>${s}</span></p>
+    <div class="shot ${k}" data-theme="glass-dark">
+      <div class="side"><div class="title">Independent Scholar</div><div class="name">Lionel Lam Song Poh</div><div class="post">PMP · PMI-ACP · IIBA-AAC · PSM · PSPO</div>
+        <div class="nav"><span>Summary</span><span class="on">Experience</span><span>Skills</span><span>Certifications</span><span>Publications</span><span>Resources</span><span>Reading list</span><span>Contributions</span><span>Education</span></div>
+        <div class="bottom"><div class="main-btn">Download CV</div><span class="switch">${sun}Light mode</span><span class="last">Last updated 18 December 2026</span></div></div>
+      <div class="col"><div class="h">Experience</div>
+        <div class="org">Meteorological Service Singapore, National Environment Agency</div><div class="role">Assistant Director, Meteorological Observations and Systems Division</div>
+        <ul><li>Steward the product roadmap for NEA/MSS public-facing digital platforms.</li><li>Define product requirements and foster close collaboration with engineering, design and research teams.</li></ul>
+        <div class="h" style="margin-top:18px">Publications</div>
+        <div class="org">Rethinking the Role of Documentation</div>
+        <ul style="margin-top:6px"><li>Documentation should be a tool for alignment and collaboration.</li></ul>
+        <span class="pill">${web}Read article</span>
+        <div class="lbl">Reading list filters</div><div class="seg"><span class="on">All</span><span>Books</span><span>Journals</span></div>
+      </div></div></div>`;
+  document.getElementById('grid').innerHTML =
+    shot('a', 'A · Now', 'blue accents') + shot('b', 'B · Gold accents', 'backdrop as now') + shot('c', 'C · Gold accents', 'warmer backdrop, no blue');
+</script>
+</body>
+</html>
