@@ -13,22 +13,19 @@ a { color: inherit; }
 /* Side menu and reading column sit together in one centred block; wide screens get even margins */
 .sb-wrap { display: flex; align-items: flex-start; max-width: calc(var(--sb-width) + var(--sb-main-width)); margin: 0 auto; }
 
-/* Wide screens, where the block leaves a margin on each side: a hairline down each outer edge and a soft shadow
-   beyond it, so the column sits above the margins like a sheet of paper. The shadow is tinted to suit each theme */
+/* On wide screens the sidebar and reading column share one frame. */
 :root, [data-theme="gold"] { --sb-shadow: rgba(60, 45, 20, .10); }
 [data-theme="slate"] { --sb-shadow: rgba(15, 23, 42, .10); }
 [data-theme="paper"] { --sb-shadow: rgba(0, 0, 0, .08); }
 [data-theme$="-dark"] { --sb-shadow: rgba(0, 0, 0, .55); }
 @media (min-width: 1281px) {
-  .sb-wrap { min-height: 100vh; border-left: 1px solid var(--border-light); border-right: 1px solid var(--border-light); box-shadow: 0 0 32px var(--sb-shadow);
-             clip-path: inset(0 -48px); } /* the shadow shows at the sides only, never as a band across the top or bottom */
-  /* The same column, with its edges, shadow and the line beside the menu, drawn on a layer fixed behind the page.
-     When a trackpad or phone pulls past the top or bottom of the page (rubber banding), the column carries on into
-     the pulled area instead of stopping. It lines up exactly with the block above it, so it's never seen otherwise */
-  body::before { content: ''; position: fixed; top: 0; bottom: 0; left: 50%; z-index: -1; width: calc(var(--sb-width) + var(--sb-main-width));
-                 transform: translateX(-50%); border-left: 1px solid var(--border-light); border-right: 1px solid var(--border-light);
-                 background: linear-gradient(var(--border-light), var(--border-light)) calc(var(--sb-width) - 1px) 0 / 1px 100% no-repeat, var(--bg);
-                 box-shadow: 0 0 32px var(--sb-shadow); pointer-events: none; }
+  .sb-wrap {
+    border: 1px solid var(--border-light);
+    background: var(--bg);
+    /* The page edges coincide with the pane edges. The outer shadow can show in
+       elastic overscroll without adding space to the normal scroll range. */
+    box-shadow: 0 0 32px var(--sb-shadow);
+  }
 }
 
 /* Side menu */
@@ -62,6 +59,13 @@ a { color: inherit; }
 
 /* Reading column */
 .sb-main { flex: 1; min-width: 0; padding: 56px 64px 0; max-width: var(--sb-main-width); min-height: 100vh; display: flex; flex-direction: column; }
+@media (min-width: 1281px) {
+  .sb-side {
+    height: calc(100vh - 2px);
+    background: transparent;
+  }
+  .sb-main { min-height: calc(100vh - 2px); }
+}
 .sb-main section { padding: 8px 0 48px; scroll-margin-top: 32px; }
 .sb-label { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 22px; }
 .sb-summary p { color: var(--text-mid); margin-bottom: 16px; }

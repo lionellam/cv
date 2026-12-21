@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidebar frame preview</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px system-ui, sans-serif; color: #202532; background: #edf0f5; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+    padding: 12px 16px; background: #fff; border-bottom: 1px solid #ccd3df;
+  }
+  h1 { font-size: 15px; margin: 0; }
+  button { color: inherit; background: #fff; border: 1px solid #abb6c7; border-radius: 5px; padding: 5px 10px; font: inherit; cursor: pointer; }
+  .stage { position: relative; width: 100%; overflow: hidden; }
+  iframe { display: block; position: absolute; top: 0; left: 0; border: 0; transform-origin: top left; }
+</style>
+<header>
+  <h1>Sidebar frame preview</h1>
+  <button type="button" id="top">Show top edge</button>
+  <button type="button" id="bottom">Show bottom edge</button>
+</header>
+<div class="stage">
+  <iframe title="CV sidebar at desktop width" src="../index.html?layout=sidebar&amp;theme=glass"></iframe>
+</div>
+<script>
+  const header = document.querySelector('header');
+  const stage = document.querySelector('.stage');
+  const preview = document.querySelector('iframe');
+
+  function fitPreview() {
+    const width = Math.max(1440, stage.clientWidth);
+    const scale = stage.clientWidth / width;
+    const height = Math.max(200, window.innerHeight - header.offsetHeight);
+    stage.style.height = height + 'px';
+    preview.style.width = width + 'px';
+    preview.style.height = Math.ceil(height / scale) + 'px';
+    preview.style.transform = `scale(${scale})`;
+  }
+
+  document.querySelector('#top').addEventListener('click', () => {
+    preview.contentWindow.scrollTo({ top: 0, behavior: 'instant' });
+  });
+  document.querySelector('#bottom').addEventListener('click', () => {
+    preview.contentWindow.scrollTo({ top: preview.contentDocument.documentElement.scrollHeight, behavior: 'instant' });
+  });
+  window.addEventListener('resize', fitPreview);
+  fitPreview();
+</script>
