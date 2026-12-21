@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass · a gap above and below the wide sidebar frame</title>
+<style>
+  body { margin: 0; padding: 28px; font: 14px -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: #202532; background: #e9eaee; }
+  h1 { font-size: 21px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 26px 0 10px; }
+  .lede { color: #555; max-width: 1040px; line-height: 1.55; margin: 0 0 6px; }
+  .row { display: grid; grid-template-columns: repeat(3, 405px); gap: 18px; }
+  .cap { font-size: 13px; font-weight: 700; margin: 0 0 7px; } .cap span { font-weight: 400; color: #555; }
+  /* Each picture is the real site at 1,440px wide, cropped to its left part and shown at 45% */
+  .crop { width: 405px; height: 405px; overflow: hidden; border-radius: 10px; position: relative; box-shadow: 0 0 0 1px rgba(0,0,0,.08); background: #fff; }
+  .crop iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform: scale(.45); transform-origin: top left; }
+  ul { color: #444; line-height: 1.6; max-width: 1240px; padding-left: 18px; } li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<h1>Glass · a gap above and below the wide sidebar frame</h1>
+<p class="lede">The real site in a 1,440 × 900 window, cropped to its left part so the frame's corner shows, at the top and at the bottom of the page. <b>Now</b> is the site as it is; <b>A</b> adds a 32px gap above and below the frame; <b>B</b> is A with rounded corners.</p>
+<div id="rows"></div>
+<ul>
+  <li><b>Now:</b> the frame is flush with the top and bottom of the page, so its shadow shows down the sides only.</li>
+  <li><b>A · Gap:</b> 32px of backdrop shows above the frame at the top of the page and below it at the bottom, so the shadow runs along all four edges there. In the middle of the page it looks as now. The side menu sits 32px in from the top and bottom of the window, so <b>Download CV</b> and "Last updated" stay in view; the line beside the menu is drawn on the frame, so it runs unbroken.</li>
+  <li><b>B · Gap and rounded corners:</b> as A, with 20px rounded corners, like the Glass cards in Hercules.</li>
+  <li>Phones and narrower windows (1,280px and below) don't change. The other themes would get the same gap, with their own border and shadow.</li>
+</ul>
+<script>
+  const css = {
+    now: '',
+    a: `@media (min-width: 1281px) {
+          html body .sb-wrap { margin: 32px auto; min-height: calc(100vh - 64px);
+            background: linear-gradient(var(--border-light), var(--border-light)) calc(var(--sb-width) - 1px) 0 / 1px 100% no-repeat, var(--g-card); }
+          html body .sb-side { top: 32px; height: calc(100vh - 66px); border-right: none; }
+          html body .sb-main { min-height: calc(100vh - 66px); }
+        }`,
+  };
+  css.b = css.a + '@media (min-width: 1281px) { html body .sb-wrap { border-radius: 20px; } }';
+  const opts = [['now', 'Now', ''], ['a', 'A', 'Gap'], ['b', 'B', 'Gap and rounded corners']];
+  const views = [['glass', 'top', 'Light · top of the page'], ['glass', 'bottom', 'Light · bottom of the page'], ['glass-dark', 'top', 'Dark · top of the page'], ['glass-dark', 'bottom', 'Dark · bottom of the page']];
+  let html = '';
+  views.forEach(([theme, end, title], v) => {
+    html += `<h2>${title}</h2><div class="row">` + opts.map(([k, n, s]) =>
+      `<div><p class="cap">${n} <span>${s ? '· ' + s : ''}</span></p><div class="crop"><iframe data-theme="${theme}" data-end="${end}" data-opt="${k}" src="../index.html?theme=glass&amp;layout=sidebar"></iframe></div></div>`).join('') + '</div>';
+  });
+  document.getElementById('rows').innerHTML = html;
+  document.querySelectorAll('iframe').forEach(f => f.addEventListener('load', () => {
+    const d = f.contentDocument;
+    d.documentElement.dataset.theme = f.dataset.theme;
+    d.documentElement.style.scrollBehavior = 'auto';
+    const s = d.createElement('style'); s.textContent = css[f.dataset.opt]; d.head.appendChild(s);
+    setTimeout(() => f.contentWindow.scrollTo({ top: f.dataset.end === 'bottom' ? d.documentElement.scrollHeight : 0, behavior: 'instant' }), 400);
+  }));
+</script>
+</body>
+</html>

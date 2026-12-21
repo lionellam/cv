@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass · the wide sidebar frame floating, with gaps kept while scrolling</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: #202532; background: #e9eaee; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 18px; background: #fff; border-bottom: 1px solid #ccd3df; }
+  h1 { font-size: 15px; margin: 0 8px 0 0; }
+  .grp { display: inline-flex; border: 1px solid #abb6c7; border-radius: 7px; overflow: hidden; }
+  .grp button { border: 0; background: #fff; padding: 6px 12px; font: inherit; cursor: pointer; color: inherit; }
+  .grp button + button { border-left: 1px solid #abb6c7; }
+  .grp button.on { background: #202532; color: #fff; }
+  .hint { color: #5b6475; font-size: 13px; }
+  .stage { position: relative; overflow: hidden; }
+  iframe { display: block; position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: top left; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Wide sidebar frame</h1>
+  <span class="grp" id="opt"><button type="button" data-v="now">Now</button><button type="button" data-v="b" class="on">B · floating, gaps kept</button></span>
+  <span class="grp" id="mode"><button type="button" data-v="glass" class="on">Light</button><button type="button" data-v="glass-dark">Dark</button></span>
+  <span class="hint">The real site in a 1,440 × 900 window, scaled to fit. Scroll inside it.</span>
+</header>
+<div class="stage"><iframe title="CV, sidebar layout, 1,440 × 900" src="../index.html?theme=glass&amp;layout=sidebar"></iframe></div>
+<script>
+  /* Option B, kept floating: the frame's glass, its border and shadow stay put 32px in from the top and bottom of the window,
+     the page scrolls as usual, and two strips of the backdrop cover the gaps so text vanishes under the frame's edges */
+  const CSS = `
+@media (min-width: 1281px) {
+  html[data-theme] body .sb-wrap { margin: 32px auto; border: none; background: transparent; box-shadow: none; }
+  html[data-theme] body .sb-side { top: 32px; height: calc(100vh - 64px); border-right: none; background: transparent; }
+  html body .sb-main { min-height: calc(100vh - 64px); }
+  :root { --ff-w: calc(var(--sb-width) + var(--sb-main-width)); --ff-gap: 32px; --ff-r: 20px; }
+  .ff-fill, .ff-edge { position: fixed; top: var(--ff-gap); bottom: var(--ff-gap); left: 50%; width: var(--ff-w); transform: translateX(-50%); border-radius: var(--ff-r); pointer-events: none; }
+  /* The glass, with the line beside the menu, under the content */
+  .ff-fill { z-index: -1; background: linear-gradient(var(--border-light), var(--border-light)) calc(var(--sb-width) - 1px) 0 / 1px 100% no-repeat, var(--g-card); }
+  /* The border and shadow, over everything; an outer shadow isn't drawn under its own box, so the text shows through */
+  .ff-edge { z-index: 41; border: 1px solid var(--border); box-shadow: var(--g-hi), var(--g-pane-shadow); }
+  /* The gaps: the backdrop again, lined up with the one behind the page, cut round the frame's corners */
+  .ff-strip { position: fixed; left: 0; right: 0; height: calc(var(--ff-gap) + var(--ff-r)); z-index: 40;
+    background: radial-gradient(60% 40vh at 15% 20vh, var(--g-blue) 0%, transparent 70%), radial-gradient(50% 35vh at 90% 35vh, var(--g-pink) 0%, transparent 70%),
+                radial-gradient(60% 40vh at 30% 85vh, var(--g-green) 0%, transparent 70%), radial-gradient(50% 30vh at 85% 90vh, var(--g-amber) 0%, transparent 70%), var(--g-base);
+    background-attachment: fixed; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+  .ff-top { top: 0;
+    -webkit-mask-image: linear-gradient(#000,#000), linear-gradient(#000,#000), linear-gradient(#000,#000), radial-gradient(circle at 100% 100%, transparent calc(var(--ff-r) - .5px), #000 calc(var(--ff-r) + .5px)), radial-gradient(circle at 0 100%, transparent calc(var(--ff-r) - .5px), #000 calc(var(--ff-r) + .5px));
+            mask-image: linear-gradient(#000,#000), linear-gradient(#000,#000), linear-gradient(#000,#000), radial-gradient(circle at 100% 100%, transparent calc(var(--ff-r) - .5px), #000 calc(var(--ff-r) + .5px)), radial-gradient(circle at 0 100%, transparent calc(var(--ff-r) - .5px), #000 calc(var(--ff-r) + .5px));
+    -webkit-mask-size: 100% var(--ff-gap), calc(50% - var(--ff-w) / 2) 100%, calc(50% - var(--ff-w) / 2) 100%, var(--ff-r) var(--ff-r), var(--ff-r) var(--ff-r);
+            mask-size: 100% var(--ff-gap), calc(50% - var(--ff-w) / 2) 100%, calc(50% - var(--ff-w) / 2) 100%, var(--ff-r) var(--ff-r), var(--ff-r) var(--ff-r);
+    -webkit-mask-position: 0 0, 0 0, 100% 0, calc(50% - var(--ff-w) / 2 + var(--ff-r) / 2) 100%, calc(50% + var(--ff-w) / 2 - var(--ff-r) / 2) 100%;
+            mask-position: 0 0, 0 0, 100% 0, calc(50% - var(--ff-w) / 2 + var(--ff-r) / 2) 100%, calc(50% + var(--ff-w) / 2 - var(--ff-r) / 2) 100%; }
+  .ff-bottom { bottom: 0;
+    -webkit-mask-image: linear-gradient(#000,#000), linear-gradient(#000,#000), linear-gradient(#000,#000), radial-gradient(circle at 100% 0, transparent calc(var(--ff-r) - .5px), #000 calc(var(--ff-r) + .5px)), radial-gradient(circle at 0 0, transparent calc(var(--ff-r) - .5px), #000 calc(var(--ff-r) + .5px));
+            mask-image: linear-gradient(#000,#000), linear-gradient(#000,#000), linear-gradient(#000,#000), radial-gradient(circle at 100% 0, transparent calc(var(--ff-r) - .5px), #000 calc(var(--ff-r) + .5px)), radial-gradient(circle at 0 0, transparent calc(var(--ff-r) - .5px), #000 calc(var(--ff-r) + .5px));
+    -webkit-mask-size: 100% var(--ff-gap), calc(50% - var(--ff-w) / 2) 100%, calc(50% - var(--ff-w) / 2) 100%, var(--ff-r) var(--ff-r), var(--ff-r) var(--ff-r);
+            mask-size: 100% var(--ff-gap), calc(50% - var(--ff-w) / 2) 100%, calc(50% - var(--ff-w) / 2) 100%, var(--ff-r) var(--ff-r), var(--ff-r) var(--ff-r);
+    -webkit-mask-position: 0 100%, 0 0, 100% 0, calc(50% - var(--ff-w) / 2 + var(--ff-r) / 2) 0, calc(50% + var(--ff-w) / 2 - var(--ff-r) / 2) 0;
+            mask-position: 0 100%, 0 0, 100% 0, calc(50% - var(--ff-w) / 2 + var(--ff-r) / 2) 0, calc(50% + var(--ff-w) / 2 - var(--ff-r) / 2) 0; }
+}
+@media (max-width: 1280px) { .ff-fill, .ff-edge, .ff-strip { display: none; } }`;
+  const header = document.querySelector('header'), stage = document.querySelector('.stage'), f = document.querySelector('iframe');
+  let opt = 'b', mode = 'glass';
+  function fit() {
+    const scale = Math.min(1, stage.clientWidth / 1440, (window.innerHeight - header.offsetHeight) / 900);
+    stage.style.height = Math.round(900 * scale) + 'px';
+    f.style.transform = `scale(${scale})`;
+  }
+  function apply() {
+    const d = f.contentDocument; if (!d || !d.body) return;
+    d.documentElement.dataset.theme = mode;
+    let s = d.getElementById('ff-css');
+    if (!s) {
+      s = d.createElement('style'); s.id = 'ff-css'; d.head.appendChild(s);
+      for (const c of ['ff-fill', 'ff-edge', 'ff-strip ff-top', 'ff-strip ff-bottom']) { const e = d.createElement('div'); e.className = c + ' ff-el'; (d.getElementById('sidebar-root') || d.body).appendChild(e); }
+    }
+    s.textContent = opt === 'b' ? CSS : '';
+    d.querySelectorAll('.ff-el').forEach(e => e.hidden = opt !== 'b');
+  }
+  for (const [id, set] of [['opt', v => opt = v], ['mode', v => mode = v]])
+    document.getElementById(id).addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      set(b.dataset.v); b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); apply();
+    });
+  f.addEventListener('load', apply);
+  window.addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

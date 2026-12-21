@@ -175,12 +175,13 @@
 @media (max-width: 900px) {
   [data-theme^="glass"] .sb-side { background: var(--g-strong); }
 }
-/* Wide screens (sidebar layout): the column is a pane of glass over the backdrop, with the line beside the menu */
+/* Wide screens (sidebar layout): the floating frame (css/layout-sidebar.css) is a pane of glass over the backdrop, and its gaps
+   show the backdrop again, lined up with the one behind the page */
 @media (min-width: 1281px) {
-  [data-theme^="glass"] .sb-wrap {
-    background: var(--g-card);
-    border-color: var(--border);
-    box-shadow: var(--g-hi), var(--g-pane-shadow);
+  html[data-theme^="glass"] {
+    --sb-frame-fill: var(--g-card); --sb-frame-edge: var(--border); --sb-frame-shadow: var(--g-hi), var(--g-pane-shadow);
+    --sb-gap-bg: radial-gradient(60% 40vh at 15% 20vh, var(--g-blue) 0%, transparent 70%), radial-gradient(50% 35vh at 90% 35vh, var(--g-pink) 0%, transparent 70%),
+                 radial-gradient(60% 40vh at 30% 85vh, var(--g-green) 0%, transparent 70%), radial-gradient(50% 30vh at 85% 90vh, var(--g-amber) 0%, transparent 70%), var(--g-base);
   }
   [data-theme^="glass"] .sb-side { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
