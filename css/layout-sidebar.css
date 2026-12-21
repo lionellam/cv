@@ -31,6 +31,11 @@ a { color: inherit; }
   :root { --sb-gap: 24px; --sb-radius: 20px; --sb-frame-w: calc(var(--sb-width) + var(--sb-main-width));
           --sb-frame-fill: var(--bg); --sb-frame-edge: var(--border-light); --sb-frame-shadow: 0 0 32px var(--sb-shadow); --sb-gap-bg: var(--bg); }
   html[data-theme^="paper"] { --sb-radius: 3px; } /* paper keeps its square look */
+  /* Glass: the backdrop reaches 160px past the top and bottom of the window, so pulling past the ends of the page
+     (rubber banding) shows its colours rather than a plain edge. Its glows are placed by the window's height, so at
+     rest it looks the same */
+  html[data-theme^="glass"] { --g-backdrop-y-unit: 1vh; --g-backdrop-bleed: 160px; }
+  [data-theme^="glass"] body::after { inset-block: calc(-1 * var(--g-backdrop-bleed)); }
 
   .sb-wrap { margin: var(--sb-gap) auto; }
   .sb-wrap::before, .sb-wrap::after { content: ''; position: fixed; top: var(--sb-gap); bottom: var(--sb-gap); left: 50%; width: var(--sb-frame-w);

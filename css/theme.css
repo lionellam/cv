@@ -104,7 +104,6 @@
   --g-base: #f4f5f8;
   --g-blue: #b9d7ff; --g-pink: #ffd1e6; --g-green: #c9f2df; --g-amber: #ffe7b8;
   --g-float: rgba(255,255,255,0.32); --g-strong: rgba(255,255,255,0.72); --g-card: rgba(255,255,255,0.4); --g-control: rgba(255,255,255,0.55);
-  --g-sidebar-drawer: rgba(255,255,255,0.64);
   --g-hi: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 1px rgba(255,255,255,0.25);
   --g-drop: 0 8px 24px rgba(30,40,70,0.13); --g-ctl-drop: 0 1px 3px rgba(30,40,70,0.12);
   --g-pane-shadow: 0 0 24px rgba(30,40,70,0.2);
@@ -128,7 +127,6 @@
   --g-base: #0d0e12;
   --g-blue: #1f3a6b; --g-pink: #4a1f3d; --g-green: #12402f; --g-amber: #4a3712;
   --g-float: rgba(38,40,50,0.34); --g-strong: rgba(44,46,58,0.76); --g-card: rgba(38,40,50,0.42); --g-control: rgba(255,255,255,0.1);
-  --g-sidebar-drawer: rgba(44,46,58,0.68);
   --g-hi: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 1px rgba(255,255,255,0.06);
   --g-drop: 0 10px 28px rgba(0,0,0,0.45); --g-ctl-drop: 0 1px 3px rgba(0,0,0,0.4);
   --g-pane-shadow: 0 0 28px rgba(0,0,0,0.55);
@@ -141,23 +139,19 @@
 
 /* Reduce Transparency, where the device reports it, and browsers without blur: solid surfaces */
 @media (prefers-reduced-transparency: reduce) {
-  [data-theme^="glass"] { --bg-glass: var(--bg); --g-float: var(--bg); --g-strong: var(--bg); --g-card: var(--bg); --g-sidebar-drawer: var(--bg); --g-blur: none; }
+  [data-theme^="glass"] { --bg-glass: var(--bg); --g-float: var(--bg); --g-strong: var(--bg); --g-card: var(--bg); --g-blur: none; }
   html[data-theme^="glass"] .mobile-menu { background: var(--g-base); }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  [data-theme^="glass"] { --bg-glass: var(--bg); --g-float: var(--bg); --g-strong: var(--bg); --g-card: var(--bg); --g-sidebar-drawer: var(--bg); }
+  [data-theme^="glass"] { --bg-glass: var(--bg); --g-float: var(--bg); --g-strong: var(--bg); --g-card: var(--bg); }
   html[data-theme^="glass"] .mobile-menu { background: var(--g-base); }
 }
 
-/* The backdrop is a fixed layer behind the page, as Safari on iPhone ignores fixed page backgrounds.
-   It reaches 160px past the top and bottom of the window (--g-backdrop-bleed), so its glows carry on behind Safari's
-   floating toolbar on iPhone (which sits below the window's bottom edge as the page measures it) and into the area
-   uncovered when the page is pulled past its ends. The glows are placed by the window's height (1vh), so at rest they
-   look the same as without the extra 160px. */
+/* The backdrop is a fixed layer behind the page, as Safari on iPhone ignores fixed page backgrounds. */
 [data-theme^="glass"] {
   background: var(--g-base);
-  --g-backdrop-y-unit: 1vh;
-  --g-backdrop-bleed: 160px;
+  --g-backdrop-y-unit: 1%;
+  --g-backdrop-bleed: 0px;
   --g-backdrop:
     radial-gradient(60% calc(40 * var(--g-backdrop-y-unit)) at 15% calc(var(--g-backdrop-bleed) + 20 * var(--g-backdrop-y-unit)), var(--g-blue) 0%, transparent 70%),
     radial-gradient(50% calc(35 * var(--g-backdrop-y-unit)) at 90% calc(var(--g-backdrop-bleed) + 35 * var(--g-backdrop-y-unit)), var(--g-pink) 0%, transparent 70%),
@@ -165,7 +159,7 @@
     radial-gradient(50% calc(30 * var(--g-backdrop-y-unit)) at 85% calc(var(--g-backdrop-bleed) + 90 * var(--g-backdrop-y-unit)), var(--g-amber) 0%, transparent 70%);
 }
 [data-theme^="glass"] body { background: transparent; }
-[data-theme^="glass"] body::after { content: ''; position: fixed; inset: calc(-1 * var(--g-backdrop-bleed)) 0; z-index: -2; background: var(--g-backdrop), var(--g-base); pointer-events: none; }
+[data-theme^="glass"] body::after { content: ''; position: fixed; inset: 0; z-index: -2; background: var(--g-backdrop), var(--g-base); pointer-events: none; }
 
 /* Floating surfaces get the frosted blur: the top bars, the side menu and the phone menu */
 [data-theme^="glass"] .sb-bar { background: var(--g-float); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
@@ -179,7 +173,7 @@
 [data-theme^="glass"] .mobile-menu { background: color-mix(in srgb, var(--g-base) 80%, transparent); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); box-shadow: var(--g-drop); }
 [data-theme^="glass"] .sb-side { background: var(--g-float); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
 @media (max-width: 900px) {
-  [data-theme^="glass"] .sb-side { background: var(--g-sidebar-drawer); }
+  [data-theme^="glass"] .sb-side { background: var(--g-strong); }
 }
 /* Wide screens (sidebar layout): the floating frame (css/layout-sidebar.css) is a pane of glass over the backdrop, and its gaps
    show the backdrop again, lined up with the one behind the page */
