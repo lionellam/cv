@@ -405,7 +405,7 @@ Both layouts share the dark/light preference (`theme-dark` in `localStorage`), s
 | Token | Purpose |
 |---|---|
 | `--bg` | Page background |
-| `--bg-glass` | Navigation bar background (with transparency) |
+| `--bg-glass` | Top bar background: solid in gold (light and dark), slightly see-through and blurred in slate and paper, frosted in Glass |
 | `--white` | Card/panel surfaces (e.g. skill tags, cert cards) |
 | `--border` | Strong borders (section dividers, header underline) |
 | `--border-light` | Subtle row dividers |

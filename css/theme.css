@@ -3,7 +3,7 @@
    ============================================================ */
 :root,
 [data-theme="gold"] {
-  --bg: #fdfcf9; --bg-glass: rgba(253,252,249,0.95); --white: #ffffff;
+  --bg: #fdfcf9; --bg-glass: #fdfcf9; --white: #ffffff; /* top bars solid in gold */
   --border: #d9d4c8; --border-light: #e8e4db;
   --heading: #000000; --heading-mid: #000000;
   --accent: #7a6032; --accent-light: #c9a96e;
@@ -13,13 +13,18 @@
 }
 
 [data-theme="gold-dark"] {
-  --bg: #0f1520; --bg-glass: rgba(15,21,32,0.95); --white: #1a2336;
+  --bg: #0f1520; --bg-glass: #0f1520; --white: #1a2336; /* top bars solid in gold */
   --border: #2a3a52; --border-light: #1e2d42;
   --heading: #e8e6e0; --heading-mid: #c8c4bc;
   --accent: #c9a96e; --accent-light: #a07840;
   --text: #dedad4; --text-mid: #b8b4ae; --text-muted: #8a8680; --text-faint: #6a6660;
   --gold: var(--accent); --gold-light: var(--accent-light);
 }
+
+/* Gold's top bars (the classic layout's menu bar, and the sidebar layout's bar on phones) are solid, so there's
+   nothing behind them to blur */
+html:not([data-theme]) .site-nav, [data-theme="gold"] .site-nav, [data-theme="gold-dark"] .site-nav,
+html:not([data-theme]) .sb-bar, [data-theme="gold"] .sb-bar, [data-theme="gold-dark"] .sb-bar { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 /* ============================================================
    THEME: SLATE (cool, modern, sharp — electric blue accent)
