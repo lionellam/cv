@@ -91,8 +91,21 @@ h1 { font-size: clamp(1.5rem, 6vw, 3.2rem); font-weight: 700; color: var(--headi
 .resource-download { margin-top: auto; }
 .resource-title { font-size: 14px; font-weight: 700; color: var(--heading-mid); line-height: 1.35; }
 .resource-desc-text { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
-.resource-download { display: inline-block; margin-top: 4px; padding: 7px 16px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; text-decoration: none; border-radius: 4px; letter-spacing: 0.02em; }
-.resource-download:hover { background: var(--accent-light); }
+/* Download PDF: the same outlined button as Read article (.pub-link), so Download CV is the only main button (design/classic-buttons-mockup.html) */
+.resource-download { display: inline-block; margin-top: 4px; padding: 6px 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 4px; text-decoration: none; transition: 0.2s; }
+.resource-download:hover { background: var(--gold); color: var(--white); }
+/* Cards in a row line up: each card shares the row's four rows (picture, title, description, button), so a title that runs
+   to more lines doesn't push its card's description and button out of line with the others. Without subgrid, the button
+   still sits at the bottom of its card */
+.resource-download { margin-top: auto; align-self: center; }
+@supports (grid-template-rows: subgrid) {
+  .resource-entry { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 12px; justify-items: center; }
+  .resource-body { display: contents; }
+  .resource-thumb { grid-row: 1; }
+  .resource-title { grid-row: 2; align-self: start; }
+  .resource-desc-text { grid-row: 3; align-self: start; }
+  .resource-download { grid-row: 4; align-self: end; margin-top: 4px; }
+}
 @media (max-width: 900px) { .resource-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .resource-grid { grid-template-columns: 1fr; } }
 
@@ -105,8 +118,9 @@ h1 { font-size: clamp(1.5rem, 6vw, 3.2rem); font-weight: 700; color: var(--headi
 .reading-item .rl-cover { max-width: 150px; margin: 0 auto; }
 .reading-title { font-size: 14px; font-weight: 700; color: var(--heading-mid); line-height: 1.35; margin-top: 14px; }
 .reading-author { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-top: 4px; }
-.reading-all { display: inline-block; padding: 7px 16px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; text-decoration: none; border-radius: 4px; letter-spacing: 0.02em; }
-.reading-all:hover { background: var(--accent-light); }
+/* See the full reading list: the same outlined button as Read article */
+.reading-all { display: inline-block; padding: 6px 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 4px; text-decoration: none; transition: 0.2s; }
+.reading-all:hover { background: var(--gold); color: var(--white); }
 @media (max-width: 768px) { .reading-grid { grid-template-columns: repeat(2, 1fr); } }
 
 .edu-item { display: grid; grid-template-columns: 220px 1fr auto; gap: 0 32px; padding: 20px 0; border-top: 1px solid var(--border-light); align-items: center; }

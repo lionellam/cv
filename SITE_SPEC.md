@@ -162,7 +162,7 @@ experience: [
 **Notes:**
 - One employer can have multiple projects (they appear as rows under the same employer block).
 - `bullets` can be an empty array `[]` if there is nothing to add yet.
-- A project can have optional `links: [{ label, url }, ...]`, shown in a row below its bullets, each opening in a new tab: gold buttons reading "label →" in the classic layout, and small outlined pills in the sidebar layout, each with an icon (a document for a PDF, a globe for a web page). A `url` can be a web address or a file in `files/`. Project Hercules uses them for its Project Home and its Product Brief (`files/hercules-product-brief.pdf`).
+- A project can have optional `links: [{ label, url }, ...]`, shown in a row below its bullets, each opening in a new tab: gold buttons reading "label →" in the classic layout (where Read article, Download PDF and See the full reading list use the same outlined button, so Download CV is the only main button; drawn in `design/classic-buttons-mockup.html`), and small outlined pills in the sidebar layout, each with an icon (a document for a PDF, a globe for a web page). A `url` can be a web address or a file in `files/`. Project Hercules uses them for its Project Home and its Product Brief (`files/hercules-product-brief.pdf`).
 - The `<br>` tag in `period` is intentional — it separates the date from the division/agency name on a second line.
 
 ---
@@ -319,9 +319,9 @@ The `paper` theme also applies a serif font (`Georgia`) to the `<h1>` heading an
 
 The `glass` theme also changes surfaces, not just colours, in both layouts and on the reading list and article pages:
 - **Backdrop:** soft blue, pink, green and amber glows on a fixed layer behind the page (`body::after`; the sidebar layout uses `body::before` for its column).
-- **Frosted surfaces:** the side menu, the top bars and the sidebar layout's phone menu are see-through and blur what passes behind them. The classic layout's phone menu is solid: it sits inside the top bar, which has its own blur, and browsers don't blur an element inside another blurred one, so the page showed through it. On wide screens the sidebar layout's column is one pane of glass with a soft shadow. The classic layout's cards are see-through, with rounded corners, and without blur so scrolling stays smooth.
+- **Frosted surfaces:** the side menu, the top bars and the phone menus are see-through and blur what passes behind them. The classic layout's phone menu is slightly see-through (80%) frosted glass. It sits inside the top bar, and browsers don't blur an element inside another blurred one, so the classic top bar's blur is on a layer behind it (`.site-nav::before`) rather than on the bar itself. With Reduce Transparency on, or without blur, that menu is solid. On wide screens the sidebar layout's column is one pane of glass with a soft shadow. The classic layout's cards are see-through, with rounded corners, and without blur so scrolling stays smooth.
 - **Buttons, as in Hercules** (drawn in `design/glass-buttons-mockup.html`):
-  - **Download CV** and the classic layout's main buttons: a blue gradient capsule with white text in light, and a gold gradient capsule with dark text in dark.
+  - **Download CV**: a blue gradient capsule with white text in light, and a gold gradient capsule with dark text in dark.
   - Links (Read article, Download PDF, a project's links, the full reading list): frosted glass capsules with a grey-blue edge and text in the text colour; the icon stays blue. Pointing at one brightens the glass.
   - The side menu's Light / Dark tabs: the same raised glass track as the filters.
   - Back to top: a round frosted glass button.
@@ -443,6 +443,10 @@ Each employer block renders:
 ### 6.4 Skills layout
 
 Two-column grid (`1.2fr | 1fr`). The JavaScript render script splits the skills array at its midpoint and places each half in a column — no manual column management needed.
+
+### 6.4a Resources layout
+
+Cards in a grid (three to a row, two on screens 900px and narrower, one on phones), each with a picture, title, description and **Download PDF →** button. Cards in the same row line up: they share the row's picture, title, description and button rows (CSS subgrid), so a title that runs to more lines doesn't push its card's description and button out of line. In a browser without subgrid, each button still sits at the bottom of its card.
 
 ### 6.5 Footer
 

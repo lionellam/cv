@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CV · Classic layout buttons, made consistent</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/theme.css" />
+<style>
+  body { margin: 0; padding: 32px; font-family: Inter, sans-serif; background: #e9eaee; color: #111; -webkit-font-smoothing: antialiased; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .lede { font-size: 14px; color: #555; max-width: 1000px; margin: 0 0 22px; line-height: 1.55; }
+  .grid { display: grid; grid-template-columns: repeat(2, 560px); gap: 16px; }
+  .p { border-radius: 14px; padding: 18px 22px 20px; background: var(--bg); color: var(--text); border: 1px solid var(--border-light); }
+  [data-theme^="glass"].p { background: var(--g-backdrop), var(--g-base); border-color: transparent; }
+  .cap { font-size: 12px; font-weight: 700; color: var(--heading); margin-bottom: 12px; }
+  .cap span { font-weight: 400; color: var(--text-faint); }
+  .lbl { font-size: 10.5px; color: var(--text-faint); margin: 12px 0 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  a { text-decoration: none; display: inline-block; }
+
+  /* Base looks, as in base.css today */
+  .main { padding: 8px 16px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; }
+  .out  { padding: 6px 14px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; }
+  .solid { padding: 7px 16px; font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #fff; background: var(--accent); border-radius: 4px; }
+  /* Glass today */
+  [data-theme^="glass"] .main, [data-theme^="glass"] .solid { color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; background: linear-gradient(180deg, rgba(52,128,240,.96), rgba(10,90,208,.96)); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(10,90,208,.3); }
+  [data-theme="glass-dark"] .main, [data-theme="glass-dark"] .solid { color: #1c1408; border-color: rgba(255,240,210,.4); background: linear-gradient(180deg, rgba(226,200,146,.97), rgba(184,145,79,.97)); box-shadow: inset 0 1px 0 rgba(255,250,235,.55), 0 4px 14px rgba(201,169,110,.28); }
+  [data-theme^="glass"] .out { color: var(--text); background: var(--g-control); border: 1px solid var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi), var(--g-ctl-drop); }
+  .note { font-size: 13px; color: #444; max-width: 1140px; line-height: 1.6; margin-top: 20px; padding-left: 18px; }
+  .note li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<h1>Classic layout buttons, made consistent</h1>
+<p class="lede">Every button in the classic layout, in light and dark Glass and in light gold (slate and paper are like gold). Left: now. Right: proposed. In the proposal, Download CV is the only solid button, as in the sidebar layout, and every link button looks the same.</p>
+<div class="grid" id="grid"></div>
+<ul class="note">
+  <li><b>Proposed:</b> Download PDF and See the full reading list take the same look as Read article and the project links. In Glass that's the glass capsule. In gold, slate and paper it's the outlined button.</li>
+  <li><b>One text style:</b> all of them use the bold capitals of Download CV and Read article, with the arrow after the words, as the classic layout does now.</li>
+  <li>Download CV stays the one solid (or, in gold, slate and paper, outlined-and-larger) main button, at the top of the page.</li>
+  <li>The sidebar layout, which is the live one, is unchanged; it already works this way.</li>
+</ul>
+<script>
+  const set = (prop) => prop
+    ? `<div class="lbl">Top of the page</div><div class="row"><a class="main">↓ Download CV</a></div>
+       <div class="lbl">Publications, Other contributions</div><div class="row"><a class="out">Read article →</a><a class="out">Project Home →</a><a class="out">Product Brief →</a></div>
+       <div class="lbl">Resources, Reading list</div><div class="row"><a class="out">Download PDF →</a><a class="out">See the full reading list →</a></div>`
+    : `<div class="lbl">Top of the page</div><div class="row"><a class="main">↓ Download CV</a></div>
+       <div class="lbl">Publications, Other contributions</div><div class="row"><a class="out">Read article →</a><a class="out">Project Home →</a><a class="out">Product Brief →</a></div>
+       <div class="lbl">Resources, Reading list</div><div class="row"><a class="solid">Download PDF →</a><a class="solid">See the full reading list →</a></div>`;
+  const p = (theme, name, prop) => `<div class="p" data-theme="${theme}"><div class="cap">${prop ? 'Proposed' : 'Now'} <span>· ${name}</span></div>${set(prop)}</div>`;
+  document.getElementById('grid').innerHTML = [['glass','Glass light'],['glass-dark','Glass dark'],['gold','Gold light']]
+    .map(([t, n]) => p(t, n, false) + p(t, n, true)).join('');
+</script>
+</body>
+</html>
