@@ -96,7 +96,9 @@
   --bg: #f4f5f8; --bg-glass: rgba(255,255,255,0.32); --white: rgba(255,255,255,0.55);
   --border: rgba(30,40,70,0.16); --border-light: rgba(0,0,0,0.08);
   --heading: #111111; --heading-mid: #1d1d1f;
-  --accent: #0a64e0; --accent-light: #5b9bf0;
+  /* Slightly darker than Hercules' #0a64e0, so the small job title reads well on the blue glow behind the side menu
+     (design/theme-tabs-mockup.html, option A) */
+  --accent: #0a5ad0; --accent-light: #4f8de6;
   --text: #111111; --text-mid: #2c2c30; --text-muted: rgba(17,17,17,0.66); --text-faint: rgba(17,17,17,0.6);
   --gold: var(--accent); --gold-light: var(--accent-light);
   --g-base: #f4f5f8;
@@ -172,10 +174,10 @@
 /* Buttons, as in Hercules' Glass Theme (design/glass-buttons-mockup.html). The main ones (Download CV and the classic layout's
    download and reading list buttons) are blue gradient capsules with white text, in light and dark alike */
 [data-theme^="glass"] .sb-btn, [data-theme^="glass"] .download-btn, [data-theme^="glass"] .resource-download, [data-theme^="glass"] .reading-all {
-  color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; background: linear-gradient(180deg, rgba(60,140,255,0.96), rgba(10,100,224,0.96));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 14px rgba(10,100,224,0.3); }
+  color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; background: linear-gradient(180deg, rgba(52,128,240,0.96), rgba(10,90,208,0.96));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 14px rgba(10,90,208,0.3); }
 [data-theme^="glass"] .sb-btn:hover, [data-theme^="glass"] .download-btn:hover, [data-theme^="glass"] .resource-download:hover, [data-theme^="glass"] .reading-all:hover {
-  color: #fff; background: linear-gradient(180deg, rgba(60,140,255,0.96), rgba(10,100,224,0.96)); filter: brightness(1.08); }
+  color: #fff; background: linear-gradient(180deg, rgba(52,128,240,0.96), rgba(10,90,208,0.96)); filter: brightness(1.08); }
 /* In dark, the main buttons are gold: a gold gradient capsule with dark text, as white on gold is hard to read */
 [data-theme="glass-dark"] .sb-btn, [data-theme="glass-dark"] .download-btn, [data-theme="glass-dark"] .resource-download, [data-theme="glass-dark"] .reading-all,
 [data-theme="glass-dark"] .sb-btn:hover, [data-theme="glass-dark"] .download-btn:hover, [data-theme="glass-dark"] .resource-download:hover, [data-theme="glass-dark"] .reading-all:hover {
@@ -183,13 +185,15 @@
   box-shadow: inset 0 1px 0 rgba(255,250,235,0.55), 0 4px 14px rgba(201,169,110,0.28); }
 /* The rest are frosted glass capsules with a grey-blue edge and text in the text colour; a link's icon stays blue.
    Pointing at one brightens the glass */
-[data-theme^="glass"] .sb-pill, [data-theme^="glass"] .pub-link, [data-theme^="glass"] .sb-toggle, [data-theme^="glass"] .theme-toggle {
+[data-theme^="glass"] .sb-pill, [data-theme^="glass"] .pub-link, [data-theme^="glass"] .theme-toggle {
   color: var(--text); background: var(--g-control); border: 1px solid var(--g-ctl-edge); border-radius: 999px; box-shadow: var(--g-hi), var(--g-ctl-drop); }
 [data-theme^="glass"] .sb-pill svg { color: var(--accent); }
-[data-theme^="glass"] .sb-pill:hover, [data-theme^="glass"] .pub-link:hover, [data-theme^="glass"] .sb-toggle:hover, [data-theme^="glass"] .theme-toggle:hover {
+[data-theme^="glass"] .sb-pill:hover, [data-theme^="glass"] .pub-link:hover, [data-theme^="glass"] .theme-toggle:hover {
   color: var(--text); background: var(--g-hover); border-color: var(--g-ctl-edge); }
-/* The side menu's light / dark switch: a small capsule rather than plain text */
-[data-theme^="glass"] .sb-toggle { align-self: flex-start; padding: 5px 13px; }
+/* The side menu's light / dark tabs: Hercules' Glass segments, as the reading list's filters */
+[data-theme^="glass"] .sb-tabs { border-radius: 999px; background: var(--g-seg-bg); border: 1px solid var(--g-seg-edge); box-shadow: var(--g-seg-lift); }
+[data-theme^="glass"] .sb-tabs button { border-radius: 999px; }
+[data-theme^="glass"] .sb-tabs button[aria-checked="true"] { background: var(--g-seg-thumb); color: var(--text); box-shadow: var(--g-hi), var(--g-seg-thumb-drop); }
 /* Back to top: a round frosted glass button, as Hercules' month arrows */
 [data-theme^="glass"] .sb-top, [data-theme^="glass"] .back-to-top { color: var(--text); background: var(--g-float); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
   border: 1px solid var(--g-ctl-edge); box-shadow: var(--g-hi), var(--g-drop); }

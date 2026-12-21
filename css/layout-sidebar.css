@@ -47,9 +47,17 @@ a { color: inherit; }
 .sb-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
 .sb-btn { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); text-decoration: none; border: 1px solid var(--accent); border-radius: 4px; padding: 7px 12px; text-align: center; }
 .sb-btn:hover { background: var(--accent); color: var(--bg); }
-.sb-toggle { display: inline-flex; align-items: center; gap: 8px; background: none; border: none; cursor: pointer; color: var(--text-muted); font: inherit; font-size: 12.5px; padding: 0; }
-.sb-toggle:hover { color: var(--heading); }
-.sb-toggle svg { width: 16px; height: 16px; }
+/* Light / dark tabs, as Appearance in Hercules' Settings: a soft track with the chosen tab raised on a thumb in the card colour,
+   its icon in the accent. Paper has square corners; Glass has its own look in theme.css */
+.sb-tabs { display: flex; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.sb-tabs button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; padding: 0 10px; border: none; border-radius: 8px;
+                  background: none; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 500; color: var(--text-muted); transition: background .15s, color .15s; }
+.sb-tabs button:hover { color: var(--heading); }
+.sb-tabs button svg { width: 14px; height: 14px; }
+.sb-tabs button[aria-checked="true"] { background: var(--white); color: var(--heading); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.1); cursor: default; }
+.sb-tabs button[aria-checked="true"] svg { color: var(--accent); }
+[data-theme$="-dark"] .sb-tabs button[aria-checked="true"] { background: color-mix(in srgb, var(--text) 16%, transparent); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+[data-theme^="paper"] .sb-tabs, [data-theme^="paper"] .sb-tabs button { border-radius: 3px; }
 .sb-updated { font-size: 11.5px; color: var(--text-faint); }
 
 /* Reading column */
@@ -130,8 +138,8 @@ a { color: inherit; }
   .sb-mname { font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--heading); margin-top: 6px; }
   .sb-mprofile .sb-post { margin-top: 6px; }
   /* The menu keeps the profile, contacts and CV download, left-aligned as on wider screens, as well as being at the
-     top of the page. Only the light / dark switch is left out, as it's in the top bar */
-  .sb-side .sb-toggle { display: none; }
+     top of the page. Only the light / dark tabs are left out, as the switch is in the top bar */
+  .sb-side .sb-tabs { display: none; }
   .sb-wrap { display: block; }
   .sb-side { position: fixed; inset: 0 auto 0 0; height: auto; transform: translateX(-100%); transition: transform .25s ease; width: 88%; max-width: var(--sb-width); box-shadow: 0 0 40px rgba(0,0,0,.18); z-index: 50; padding-top: 56px; }
   body.sb-menu-open .sb-side { transform: none; }

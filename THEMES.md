@@ -36,7 +36,7 @@ From the Glass Theme in Hercules: see-through frosted glass over a soft backdrop
 
 ## Dark Mode
 
-Each theme has a built-in dark variant. Visitors can toggle dark mode using the moon/sun button in the navigation bar. Their preference is saved automatically in the browser.
+Each theme has a built-in dark variant. Visitors can toggle dark mode using the moon/sun button in the navigation bar, or, in the sidebar layout on wider screens, the **Light** / **Dark** tabs at the bottom of the side menu. Their preference is saved automatically in the browser.
 
 The dark mode toggle works on top of whichever base theme is configured — so there are effectively eight combinations:
 

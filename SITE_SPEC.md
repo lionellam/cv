@@ -311,7 +311,7 @@ All layout and component styles in `base.css` reference these tokens (e.g. `colo
 | `gold` | Warm, classic, professional | Warm gold (#7a6032) |
 | `slate` | Cool, modern, sharp | Electric blue (#2563eb) |
 | `paper` | Editorial, minimal, serif | Deep red (#b91c1c) |
-| `glass` | Frosted glass over a soft, colourful backdrop, from Hercules' Glass Theme | Blue (#0a64e0); gold (#c9a96e) in dark |
+| `glass` | Frosted glass over a soft, colourful backdrop, from Hercules' Glass Theme | Blue (#0a5ad0, slightly darker than Hercules' #0a64e0); gold (#c9a96e) in dark |
 
 Each theme has a `-dark` variant (e.g. `gold-dark`).
 
@@ -323,10 +323,11 @@ The `glass` theme also changes surfaces, not just colours, in both layouts and o
 - **Buttons, as in Hercules** (drawn in `design/glass-buttons-mockup.html`):
   - **Download CV** and the classic layout's main buttons: a blue gradient capsule with white text in light, and a gold gradient capsule with dark text in dark.
   - Links (Read article, Download PDF, a project's links, the full reading list): frosted glass capsules with a grey-blue edge and text in the text colour; the icon stays blue. Pointing at one brightens the glass.
-  - The light/dark switch: a small glass capsule.
+  - The side menu's Light / Dark tabs: the same raised glass track as the filters.
   - Back to top: a round frosted glass button.
   - The reading list's filters: a raised glass track with a lit thumb on the chosen filter.
 - **Solid when asked:** with Reduce Transparency on, or in a browser without blur, the surfaces are drawn solid.
+- **Blue in light:** `#0a5ad0`, slightly darker than Hercules' `#0a64e0`, so the small job title reads well on the blue glow behind the side menu (option A in `design/theme-tabs-mockup.html`).
 - **Gold in dark:** dark Glass uses gold accents (`#c9a96e`, the gold theme's dark gold) in place of blue, on the same backdrop (drawn in `design/glass-dark-gold-mockup.html`, option B). Light Glass keeps Hercules' blue.
 - `--bg` stays solid in this theme, because it's also the text colour on accent-coloured buttons.
 
@@ -342,7 +343,7 @@ const SITE_CONFIG = {
 
 ### 5.4 Dark / light toggle
 
-The moon/sun button in the nav toggles between the base theme and its `-dark` variant. The user's preference is saved in `localStorage` under the key `theme-dark` (`"true"` or `"false"`). This persists across browser sessions.
+The moon/sun button in the nav toggles between the base theme and its `-dark` variant. In the sidebar layout on wider screens, the side menu has two tabs instead, **Light** and **Dark**, as Appearance in Hercules' Settings (drawn in `design/theme-tabs-mockup.html`); phones keep the moon/sun button in the top bar. The user's preference is saved in `localStorage` under the key `theme-dark` (`"true"` or `"false"`). This persists across browser sessions.
 
 The logic: on load, `config.js` sets the base theme; `localStorage` determines whether to append `-dark`.
 
@@ -371,7 +372,7 @@ With `layout: "sidebar"`, a script in `index.html`'s `<head>` turns off `base.cs
 #### The sidebar layout in detail
 
 **Computers and tablets (wider than 900px):**
-- **Side menu** (pinned on the left while the page scrolls): job title, name, post-nominals, contact links, the list of sections, and at the bottom the **Download CV** button, the light/dark switch and "Last updated".
+- **Side menu** (pinned on the left while the page scrolls): job title, name, post-nominals, contact links, the list of sections, and at the bottom the **Download CV** button, the **Light** / **Dark** tabs and "Last updated". The tabs sit on a soft track with the chosen one raised on a thumb in the card colour, its icon in the accent colour; paper's corners are square, and Glass uses its glass track.
 - **Current section:** the section being read is marked in the menu with an accent bar. Choosing a section from the menu keeps it marked until the reader scrolls by hand, and at the very bottom of the page the last section (Education) is marked, since it can be too short to reach the reading position. Choosing **Summary**, the first section, scrolls right to the top of the page (on phones, back above the profile), rather than to the Summary heading; opening the page at `#summary` does the same.
 - **Reading column:** one column of content, with a hairline after each section heading, and the © footer at the bottom, level with "Last updated" in the menu. Certifications show two per row, with a 56px badge beside each name. Bulleted lists (Experience, Publications, Other contributions) use the classic layout's gold dot (`--accent-light`), with the sidebar's slightly smaller 14.5px text and 10px between bullets.
 - **Links in the reading column:** "Read article", "Download PDF", a project's links and "See the full reading list" are small outlined gold pills, each with an icon (a globe for a web page, a document for a PDF, a book for the reading list), filling with gold on hover. All but the reading list open in a new tab. The classic layout keeps its "label →" buttons.

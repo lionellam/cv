@@ -68,10 +68,11 @@ document.addEventListener('DOMContentLoaded', () => {
       <nav class="sb-nav"><ul>${sections.map(([id, label]) => `<li><a href="#${id}" data-id="${id}">${label}</a></li>`).join('')}</ul></nav>
       <div class="sb-foot">
         <a class="sb-btn" href="files/lionellam-cv.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
-        <button class="sb-toggle" id="sb-theme" aria-label="Toggle light or dark mode">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <span id="sb-theme-label"></span>
-        </button>
+        <!-- Light / dark as two tabs, as Appearance in Hercules' Settings (design/theme-tabs-mockup.html). Wider screens only:
+             on phones the switch is the button in the top bar -->
+        <div class="sb-tabs" role="radiogroup" aria-label="Appearance">
+          <button type="button" role="radio" data-dark="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light</button><button type="button" role="radio" data-dark="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>Dark</button>
+        </div>
         <div class="sb-updated">Last updated ${d.lastUpdated}</div>
       </div>
     </aside>
@@ -157,17 +158,17 @@ ${hasReading ? readingSection() : ''}
   // The theme showing now, without -dark: the configured one, or one previewed with ?theme= on a local server
   const base = document.documentElement.getAttribute('data-theme').replace(/-dark$/, '');
   const isDark = () => document.documentElement.getAttribute('data-theme').endsWith('-dark');
-  const label = document.getElementById('sb-theme-label');
-  label.textContent = isDark() ? 'Light mode' : 'Dark mode';
-  const toggleTheme = () => {
-    const dark = !isDark();
+  const tabs = document.querySelectorAll('.sb-tabs button');
+  const markTab = () => tabs.forEach((b) => b.setAttribute('aria-checked', String((b.dataset.dark === 'true') === isDark())));
+  const setTheme = (dark) => {
     document.documentElement.setAttribute('data-theme', dark ? base + '-dark' : base);
     localStorage.setItem('theme-dark', dark ? 'true' : 'false');
-    label.textContent = dark ? 'Light mode' : 'Dark mode';
+    markTab();
   };
-  // In the side menu on wider screens, and in the top bar on phones
-  document.getElementById('sb-theme').addEventListener('click', toggleTheme);
-  document.getElementById('sb-bar-theme').addEventListener('click', toggleTheme);
+  markTab();
+  // The tabs in the side menu on wider screens, and the button in the top bar on phones
+  tabs.forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.dark === 'true')));
+  document.getElementById('sb-bar-theme').addEventListener('click', () => setTheme(!isDark()));
 
   // Menu on phones
   const close = () => document.body.classList.remove('sb-menu-open');
