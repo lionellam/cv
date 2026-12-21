@@ -182,8 +182,10 @@ a { color: inherit; }
      top of the page. Only the light / dark tabs are left out, as the switch is in the top bar */
   .sb-side .sb-tabs { display: none; }
   .sb-wrap { display: block; }
-  .sb-side { position: fixed; inset: 0 auto 0 0; height: auto; transform: translateX(-100%); transition: transform .25s ease; width: 88%; max-width: var(--sb-width); box-shadow: 0 0 40px rgba(0,0,0,.18); z-index: 50; padding-top: 56px; }
-  body.sb-menu-open .sb-side { transform: none; }
+  /* The shadow shows only while the menu is open: closed, the menu sits just off the left edge and its shadow would
+     still reach about 40px into the page. It fades with the slide */
+  .sb-side { position: fixed; inset: 0 auto 0 0; height: auto; transform: translateX(-100%); transition: transform .25s ease, box-shadow .25s ease; width: 88%; max-width: var(--sb-width); box-shadow: none; z-index: 50; padding-top: 56px; }
+  body.sb-menu-open .sb-side { transform: none; box-shadow: 0 0 40px rgba(0,0,0,.18); }
   .sb-close { display: grid; }
   .sb-scrim { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 45; }
   body.sb-menu-open .sb-scrim { display: block; }
