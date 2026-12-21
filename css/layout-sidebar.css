@@ -19,6 +19,15 @@ a { color: inherit; }
 [data-theme="paper"] { --sb-shadow: rgba(0, 0, 0, .08); }
 [data-theme$="-dark"] { --sb-shadow: rgba(0, 0, 0, .55); }
 @media (min-width: 1281px) {
+  /* Paint past the viewport for elastic overscroll, keeping the washes the
+     same size and position relative to the viewport during normal scrolling. */
+  html[data-theme^="glass"] {
+    --g-backdrop-y-unit: 1vh;
+    --g-backdrop-bleed: 160px;
+  }
+  [data-theme^="glass"] body::after {
+    inset-block: calc(-1 * var(--g-backdrop-bleed));
+  }
   .sb-wrap {
     border: 1px solid var(--border-light);
     background: var(--bg);
