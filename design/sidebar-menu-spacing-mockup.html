@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wide sidebar · smaller gaps and a slightly tighter side menu</title>
+<style>
+  body { margin: 0; padding: 28px; font: 14px -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: #202532; background: #e9eaee; }
+  h1 { font-size: 21px; margin: 0 0 6px; }
+  .lede { color: #555; max-width: 1000px; line-height: 1.55; margin: 0 0 18px; }
+  .row { display: flex; gap: 22px; flex-wrap: wrap; }
+  .cap { font-size: 13px; font-weight: 700; margin: 0 0 4px; } .sub { font-size: 12.5px; color: #555; margin: 0 0 8px; max-width: 400px; }
+  /* The real site in a 1,440 × 780 window (a 1,440 × 900 Mac screen, less the menu bar and Safari's toolbar), cropped to the side menu */
+  .crop { width: 400px; height: 546px; overflow: hidden; border-radius: 10px; position: relative; box-shadow: 0 0 0 1px rgba(0,0,0,.08); background: #fff; }
+  .crop iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 780px; border: 0; transform: scale(.7); transform-origin: top left; }
+  ul { color: #444; line-height: 1.6; max-width: 1000px; padding-left: 18px; } li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<h1>Wide sidebar · smaller gaps and a slightly tighter side menu</h1>
+<p class="lede">The real site in a 1,440 × 780 window, about what a 1,440 × 900 Mac screen leaves for the page in Safari, cropped to the side menu and shown at 70%. Smaller gaps alone aren't enough there: at 24px the menu still needs an 800px window, and at 20px a 792px one. So A and B also tighten the menu a little.</p>
+<div class="row">
+  <div><p class="cap">Now</p><p class="sub">32px gaps; the menu needs 752px, so it scrolls in windows under 816px tall.</p><div class="crop"><iframe data-opt="now" src="../index.html?theme=glass&amp;layout=sidebar"></iframe></div></div>
+  <div><p class="cap">A · 24px gaps, slightly tighter menu</p><p class="sub">The menu needs 710px; it fits windows 758px tall and up.</p><div class="crop"><iframe data-opt="a" src="../index.html?theme=glass&amp;layout=sidebar"></iframe></div></div>
+  <div><p class="cap">B · 20px gaps, slightly tighter menu</p><p class="sub">The menu needs 710px; it fits windows 750px tall and up.</p><div class="crop"><iframe data-opt="b" src="../index.html?theme=glass&amp;layout=sidebar"></iframe></div></div>
+</div>
+<ul>
+  <li><b>The gaps</b> above and below the floating frame: 32px now, 24px in A, 20px in B.</li>
+  <li><b>The slightly tighter menu</b> (A and B): space above the name 48px to 40px; below "Last updated" 28px to 24px; between the groups (name, contacts, menu, the Download CV group) 28px to 24px; menu items 36px to 34px tall. Text sizes don't change.</li>
+  <li>Only on wide screens (over 1,280px). Phones and narrower windows keep their spacing.</li>
+</ul>
+<script>
+  const MENU = 'html body .sb-side { padding: 40px 36px 24px; gap: 24px; } html body .sb-nav a { padding-top: 5px; padding-bottom: 5px; }';
+  const CSS = { now: '', a: `@media (min-width: 1281px) { html:root { --sb-gap: 24px; } ${MENU} }`, b: `@media (min-width: 1281px) { html:root { --sb-gap: 20px; } ${MENU} }` };
+  document.querySelectorAll('iframe').forEach(f => f.addEventListener('load', () => {
+    const s = f.contentDocument.createElement('style'); s.textContent = CSS[f.dataset.opt]; f.contentDocument.head.appendChild(s);
+  }));
+</script>
+</body>
+</html>

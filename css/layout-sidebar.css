@@ -13,7 +13,7 @@ a { color: inherit; }
 /* Side menu and reading column sit together in one centred block; wide screens get even margins */
 .sb-wrap { display: flex; align-items: flex-start; max-width: calc(var(--sb-width) + var(--sb-main-width)); margin: 0 auto; }
 
-/* Wide screens (over 1,280px): the side menu and reading column sit in one rounded frame that floats over the page, 32px in
+/* Wide screens (over 1,280px): the side menu and reading column sit in one rounded frame that floats over the page, 24px in
    from the top and bottom of the window at every scroll position. The page itself scrolls as usual, under the frame:
    - .sb-wrap::before, a layer that stays put under the content: the frame's fill and the line beside the menu;
    - .sb-wrap::after, a layer that stays put over the content: the frame's border and shadow (a box's outer shadow isn't
@@ -28,7 +28,7 @@ a { color: inherit; }
 [data-theme="paper"] { --sb-shadow: rgba(0, 0, 0, .08); }
 [data-theme$="-dark"] { --sb-shadow: rgba(0, 0, 0, .55); }
 @media (min-width: 1281px) {
-  :root { --sb-gap: 32px; --sb-radius: 20px; --sb-frame-w: calc(var(--sb-width) + var(--sb-main-width));
+  :root { --sb-gap: 24px; --sb-radius: 20px; --sb-frame-w: calc(var(--sb-width) + var(--sb-main-width));
           --sb-frame-fill: var(--bg); --sb-frame-edge: var(--border-light); --sb-frame-shadow: 0 0 32px var(--sb-shadow); --sb-gap-bg: var(--bg); }
   html[data-theme^="paper"] { --sb-radius: 3px; } /* paper keeps its square look */
   /* Glass: the backdrop reaches 160px past the top and bottom of the window, so pulling past the ends of the page
@@ -94,9 +94,12 @@ a { color: inherit; }
 
 /* Reading column */
 .sb-main { flex: 1; min-width: 0; padding: 56px 64px 0; max-width: var(--sb-main-width); min-height: 100vh; display: flex; flex-direction: column; }
-/* Wide screens: the menu and column fit inside the floating frame, and a section chosen from the menu lands below its top edge */
+/* Wide screens: the menu and column fit inside the floating frame, and a section chosen from the menu lands below its top edge.
+   The menu's spacing is a little tighter than on narrower screens, so it fits without scrolling in windows 758px tall and up
+   (a 1,440 x 900 Mac screen leaves about 780px for the page in Safari) */
 @media (min-width: 1281px) {
-  .sb-side { top: var(--sb-gap); height: calc(100vh - 2 * var(--sb-gap)); background: transparent; border-right: none; }
+  .sb-side { top: var(--sb-gap); height: calc(100vh - 2 * var(--sb-gap)); background: transparent; border-right: none; padding: 40px 36px 24px; gap: 24px; }
+  .sb-nav a { padding-top: 5px; padding-bottom: 5px; }
   .sb-main { min-height: calc(100vh - 2 * var(--sb-gap)); }
   html .sb-main section { scroll-margin-top: calc(var(--sb-gap) + 32px); }
 }
