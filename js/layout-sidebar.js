@@ -33,14 +33,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const pill = (url, label, icon = linkIcon(url), newTab = true) =>
     `<a class="sb-pill" href="${url}"${newTab ? ' target="_blank" rel="noopener noreferrer"' : ''}>${icon}${label}</a>`;
 
+  // An employer (Experience) or organisation (Other contributions): its name and role head the entry, then each project has
+  // its own row, with its date and client on the left, level with its title, as in the classic layout. On phones the date
+  // and client sit directly above the title (design/sidebar-project-dates-mockup.html)
   const employer = (e) => `
     <div class="sb-entry">
-      <div class="sb-when">${e.projects[0]?.period ?? ''}</div>
-      <div>
+      <div class="sb-head">
         <div class="sb-org">${e.employer}</div>
         <div class="sb-role">${e.role}</div>
-        ${e.projects.map((p, i) => `${i ? `<div class="sb-when" style="margin-top:14px">${p.period}</div>` : ''}<div class="sb-proj">${p.title}</div>${bullets(p.bullets)}${p.links ? `<div class="sb-links">${p.links.map((l) => `${pill(l.url, l.label)}`).join('')}</div>` : ''}`).join('')}
       </div>
+      ${e.projects.map((p) => `<div class="sb-when sb-p">${p.period}</div>
+      <div class="sb-p"><div class="sb-proj">${p.title}</div>${bullets(p.bullets)}${p.links ? `<div class="sb-links">${p.links.map((l) => `${pill(l.url, l.label)}`).join('')}</div>` : ''}</div>`).join('')}
     </div>`;
 
   const root = document.createElement('div');

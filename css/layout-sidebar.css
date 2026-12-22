@@ -116,6 +116,11 @@ a { color: inherit; }
 .sb-org { font-size: 15.5px; font-weight: 600; color: var(--heading); }
 .sb-role { font-size: 13px; color: var(--accent); margin-bottom: 4px; }
 .sb-proj { font-size: 14.5px; font-weight: 600; color: var(--heading-mid); margin-top: 6px; }
+/* Experience and Other contributions: the employer and role head the entry in the right column, then each project is a row,
+   its date and client level with its title. More space between projects than between a date and its title */
+.sb-entry .sb-head { grid-column: 2; }
+.sb-entry .sb-p { margin-top: 14px; min-width: 0; }
+.sb-entry .sb-p .sb-proj { margin-top: 0; }
 .sb-bullets { list-style: none; margin-top: 6px; }
 /* The classic layout's gold dot, at the sidebar's slightly smaller text size */
 .sb-bullets li { position: relative; padding-left: 18px; color: var(--text-mid); font-size: 14.5px; margin-bottom: 10px; }
@@ -193,6 +198,9 @@ a { color: inherit; }
   /* Leave room for the pinned top bar (61px) when jumping to a section */
   .sb-main section { scroll-margin-top: 80px; }
   .sb-entry, .sb-earlier li, .sb-skills { grid-template-columns: 1fr; }
+  /* One column: each project's date and client sit directly above its title */
+  .sb-entry .sb-head { grid-column: auto; }
+  .sb-entry .sb-when.sb-p + .sb-p { margin-top: 0; }
   .rl-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Stack years, then degree and school, then the logo */
   .sb-edu { grid-template-columns: 1fr; gap: 4px; justify-items: start; padding: 18px 0; }

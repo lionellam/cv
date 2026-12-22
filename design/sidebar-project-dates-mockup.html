@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidebar layout · each project's date and client with its title</title>
+<style>
+  body { margin: 0; padding: 28px; font: 14px -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: #202532; background: #e9eaee; }
+  h1 { font-size: 21px; margin: 0 0 6px; } h2 { font-size: 16px; margin: 26px 0 10px; }
+  .lede { color: #555; max-width: 1100px; line-height: 1.55; margin: 0 0 8px; }
+  .row { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
+  .cap { font-size: 13px; font-weight: 700; margin: 0 0 4px; } .sub { font-size: 12.5px; color: #555; margin: 0 0 8px; max-width: 420px; line-height: 1.45; }
+  /* The real site: a 1,440-pixel-wide Mac window at about half size, cropped to the reading column, and a 390 × 844 iPhone at 60% */
+  .mac { width: 437px; height: 500px; overflow: hidden; border-radius: 10px; position: relative; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.08); background: #fff; }
+  .mac iframe { position: absolute; top: 0; left: -234px; width: 1440px; height: 1100px; border: 0; transform: scale(.52); transform-origin: top left; }
+  .phone { width: 234px; height: 506px; overflow: hidden; border-radius: 26px; position: relative; box-shadow: 0 0 0 6px #1b1d22, 0 8px 22px rgba(0,0,0,.18); background: #fff; margin: 6px; }
+  .phone iframe { position: absolute; top: 0; left: 0; width: 390px; height: 844px; border: 0; transform: scale(.6); transform-origin: top left; }
+  ul { color: #444; line-height: 1.6; max-width: 1100px; padding-left: 18px; } li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<h1>Sidebar layout · each project's date and client with its title</h1>
+<p class="lede">The Ufinity entry in the sidebar layout, Glass light. Now, the first project's date and client sit beside the employer's name, two lines away from the project they belong to, and on a phone they come before the employer's name. Later projects show theirs in a different place, above the title. A and B treat every project the same way, in Experience and Other contributions alike.</p>
+
+<h2>Mac · 1,440 pixels wide (shown at about half size, cropped to the reading column)</h2>
+<div class="row">
+  <div><p class="cap">Now</p><p class="sub">The first project's date and client are level with "Ufinity Pte. Ltd.", not with its title.</p><div class="mac"><iframe data-opt="now" src="../index.html?theme=glass&amp;layout=sidebar"></iframe></div></div>
+  <div><p class="cap">A · Level with each title, like the classic layout</p><p class="sub">Each project gets its own row: date and client on the left, level with its title. The employer and role head the entry.</p><div class="mac"><iframe data-opt="a" src="../index.html?theme=glass&amp;layout=sidebar"></iframe></div></div>
+  <div><p class="cap">B · Above each title</p><p class="sub">Date and client directly above each title, in the reading column. The left column stays empty for Experience.</p><div class="mac"><iframe data-opt="b" src="../index.html?theme=glass&amp;layout=sidebar"></iframe></div></div>
+</div>
+
+<h2>iPhone · A and B look the same here: date and client directly above each title</h2>
+<div class="row">
+  <div><p class="cap">Now</p><div class="phone"><iframe data-opt="now" data-phone="1" src="../index.html?theme=glass&amp;layout=sidebar"></iframe></div></div>
+  <div><p class="cap">A and B</p><div class="phone"><iframe data-opt="a" data-phone="1" src="../index.html?theme=glass&amp;layout=sidebar"></iframe></div></div>
+</div>
+
+<ul>
+  <li><b>A</b> matches the classic layout, where each project has its date and client on the left, level with its title, and the other sections of the sidebar layout, such as Education and Publications, which keep dates in the left column. On phones, the date and client move directly above the title.</li>
+  <li><b>B</b> follows the brief's wording, "directly above", on every screen. On a Mac it leaves Experience's left column empty while the other sections still use it.</li>
+  <li><b>Both:</b> the employer and role stay at the top of the entry. Between projects there's more space than between a date and its title. Nothing in <code>content.js</code> changes, and the classic layout is untouched. Single-project entries, such as NEA, GoAcara and PMI, simply have one project row.</li>
+</ul>
+
+<script>
+const CSS = {
+  now: '',
+  a: `.sb-entry .sb-head { grid-column: 2; }
+      .sb-entry .sb-when + div { min-width: 0; }
+      .sb-entry .sb-p { margin-top: 14px; }
+      .sb-entry .sb-p .sb-proj { margin-top: 0; }
+      @media (max-width: 900px) { .sb-entry .sb-head { grid-column: auto; } .sb-entry .sb-when.sb-p + div { margin-top: 0; } }`,
+  b: `.sb-entry .sb-head { grid-column: 2; }
+      .sb-entry .sb-col { grid-column: 2; }
+      .sb-entry .sb-col .sb-when { margin-top: 14px; }
+      .sb-entry .sb-col .sb-proj { margin-top: 2px; }
+      @media (max-width: 900px) { .sb-entry .sb-head, .sb-entry .sb-col { grid-column: auto; } }`
+};
+function restructure(doc, opt) {
+  const w = doc.defaultView;
+  const d = w.eval('RESUME_DATA');
+  const all = [...d.experience, ...d.volunteer];
+  doc.querySelectorAll('#experience .sb-entry, #contributions .sb-entry').forEach((entry, n) => {
+    const e = all[n];
+    const right = entry.children[1];
+    const head = `<div class="sb-head">${right.querySelector('.sb-org').outerHTML}${right.querySelector('.sb-role').outerHTML}</div>`;
+    // Each project's own block (title, bullets, links), cut from the current page so the content is exactly as it is now
+    const blocks = []; let cur = null;
+    [...right.children].forEach((c) => {
+      if (c.classList.contains('sb-org') || c.classList.contains('sb-role') || c.classList.contains('sb-when')) return;
+      if (c.classList.contains('sb-proj')) { cur = []; blocks.push(cur); }
+      if (cur) cur.push(c.outerHTML);
+    });
+    if (opt === 'a') {
+      entry.innerHTML = head + e.projects.map((p, i) =>
+        `<div class="sb-when sb-p">${p.period}</div><div class="sb-p">${blocks[i].join('')}</div>`).join('');
+    } else {
+      entry.innerHTML = head + `<div class="sb-col">${e.projects.map((p, i) => `<div class="sb-when">${p.period}</div>${blocks[i].join('')}`).join('')}</div>`;
+    }
+  });
+}
+document.querySelectorAll('iframe').forEach((f) => f.addEventListener('load', () => {
+  const doc = f.contentDocument;
+  doc.documentElement.setAttribute('data-theme', 'glass');
+  if (f.dataset.opt !== 'now') {
+    restructure(doc, f.dataset.opt);
+    const s = doc.createElement('style'); s.textContent = CSS[f.dataset.opt]; doc.head.appendChild(s);
+  }
+  // Scroll to Ufinity
+  setTimeout(() => {
+    const u = [...doc.querySelectorAll('.sb-org')].find((o) => o.textContent.startsWith('Ufinity'));
+    const top = u.getBoundingClientRect().top + doc.defaultView.scrollY - (f.dataset.phone ? 150 : 40);
+    doc.defaultView.scrollTo({ top, behavior: 'instant' });
+  }, 300);
+}));
+</script>
+</body>
+</html>
