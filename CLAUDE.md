@@ -22,6 +22,7 @@ The **Download CV** button (`index.html`, `js/layout-sidebar.js`) opens `files/l
   - the CV has no Languages skills;
   - the CV lists the Azure Fundamentals certification, and the website leaves it out;
   - the CV's PMI volunteer heading is "PMI Singapore Chapter", without dates;
+  - under the NEA role, the CV names the division ("Meteorological Observations and Systems Division, Meteorological Service Singapore, National Environment Agency"); the website names only the employer;
   - the CV shows the owner's mobile number and personal email, by their choice.
 
   Facts must match in both: roles, employers, dates, skills, certifications and credential IDs. The wording doesn't have to match. The CV is meant to be more detailed, and many of its bullets are fuller versions of the website's. Neither is the authoritative version; which one leads depends on the change. When one changes, ask the owner whether the other should change too, and which way.
