@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <button class="sb-close" id="sb-close" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="sb-id">
         <div class="sb-title">${d.profile.jobTitle}</div>
-        <h1>${d.profile.name}</h1>
+        <h1><a class="sb-name" href="./">${d.profile.name}</a></h1>
         <div class="sb-post">${d.profile.postnominals}</div>
       </div>
       <ul class="sb-contacts">${d.profile.contacts.map((c) => `<li><a href="${c.link}">${c.label}</a></li>`).join('')}</ul>
@@ -154,6 +154,16 @@ ${hasReading ? readingSection() : ''}
     if (location.hash !== '#' + first) history.pushState(null, '', '#' + first);
   });
   if (location.hash === '#' + first) window.scrollTo(0, 0);
+  // The name in the side menu goes to the top too, but leaves the address plain, with no #section on the end.
+  // close() is the phone menu's, defined below
+  root.querySelector('.sb-name').addEventListener('click', (ev) => {
+    ev.preventDefault();
+    chosen = first;
+    update();
+    close();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (location.hash) history.pushState(null, '', location.pathname + location.search);
+  });
   ['wheel', 'touchmove', 'keydown'].forEach((ev) => window.addEventListener(ev, () => { chosen = null; }, { passive: true }));
   update();
 

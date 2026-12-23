@@ -68,6 +68,8 @@ a { color: inherit; }
            border-right: 1px solid var(--border-light); background: var(--bg); overflow-y: auto; z-index: 20; }
 .sb-title { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .sb-side h1 { font-size: 26px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--heading); margin-top: 8px; }
+.sb-name { text-decoration: none; }
+@media (hover: hover) { .sb-name:hover { color: var(--accent); } }
 .sb-post { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; }
 .sb-contacts { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
 .sb-contacts a { color: var(--text-mid); text-decoration: none; }
